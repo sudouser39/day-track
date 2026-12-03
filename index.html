@@ -4006,7 +4006,7 @@
 &lt;div class=&quot;preview-actions&quot;&gt;
 &lt;span class=&quot;preview-format&quot;&gt;LETTER · PORTRAIT&lt;/span&gt;
 
-&lt;button class=&quot;btn secondary screenshot-btn&quot; id=&quot;capturePre&quot; title=&quot;Save or replace the Daytrack archive snapshot and download a PNG copy&quot; type=&quot;button&quot;&gt;
+&lt;button class=&quot;btn secondary screenshot-btn&quot; id=&quot;capturePre&quot; title=&quot;Save this dated record to the Daytrack archive and download a PNG copy&quot; type=&quot;button&quot;&gt;
                   Screenshot
                 &lt;/button&gt;
 &lt;span aria-live=&quot;polite&quot; class=&quot;capture-status&quot; id=&quot;capturePreStatus&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
@@ -4082,7 +4082,7 @@
 &lt;div class=&quot;preview-actions&quot;&gt;
 &lt;span class=&quot;preview-format&quot;&gt;LETTER · PORTRAIT&lt;/span&gt;
 
-&lt;button class=&quot;btn secondary screenshot-btn&quot; id=&quot;captureHalf&quot; title=&quot;Save or replace the Daytrack archive snapshot and download a PNG copy&quot; type=&quot;button&quot;&gt;
+&lt;button class=&quot;btn secondary screenshot-btn&quot; id=&quot;captureHalf&quot; title=&quot;Save this dated record to the Daytrack archive and download a PNG copy&quot; type=&quot;button&quot;&gt;
                   Screenshot
                 &lt;/button&gt;
 &lt;span aria-live=&quot;polite&quot; class=&quot;capture-status&quot; id=&quot;captureHalfStatus&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
@@ -5512,10 +5512,14 @@
   }
 
   function getOTFormSnapshotArchiveKey(snapshot) {
-    // Keep exactly one current snapshot of each OT form type per signed-in account.
-    // A later save replaces the previous form even when its dates or employee label change.
+    // Keep one snapshot per signed-in account, OT form type, and complete set of OT dates.
+    // Different date sets remain separate archive records for historical backtracking.
     const formType = snapshot && snapshot.formType === 'halfsheet' ? 'halfsheet' : 'preapproved';
-    return formType;
+    const formDates = Array.isArray(snapshot && snapshot.formDates) ? snapshot.formDates : [];
+    const calendarDates = Array.isArray(snapshot && snapshot.calendarDates) ? snapshot.calendarDates : [];
+    const dates = [...new Set((formDates.length ? formDates : calendarDates)
+      .filter(value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort();
+    return `${formType}:${dates.join(',') || 'undated'}`;
   }
 
   function deduplicateOTFormSnapshots(items) {
@@ -5549,6 +5553,7 @@
     otFormSnapshotCache = await Promise.all((data || []).map(async row => ({
       id: row.id,
       formType: row.form_type,
+      archiveKey: row.archive_key || '',
       title: row.title,
       employeeLabel: row.employee_label || '',
       formDates: row.form_dates || [],
@@ -5586,19 +5591,22 @@
       sendOTSnapshotResult(frame, requestId, false, 'The form image is too large for secure storage. Reduce the form entries and try again.');
       return;
     }
-    const formDates = [...new Set((Array.isArray(payload.formDates) ? payload.formDates : []).filter(value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)))].slice(0, 40);
+    const formDates = [...new Set((Array.isArray(payload.formDates) ? payload.formDates : []).filter(value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort().slice(0, 40);
     const savedAt = new Date().toISOString();
     const calendarDates = formDates.length ? formDates : [localDateValue()];
+    const archiveDates = [...new Set((formDates.length ? formDates : calendarDates)
+      .filter(value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort();
+    const archiveKey = `${formType}:${archiveDates.join(',') || 'undated'}`;
     const title = formType === 'preapproved' ? 'Pre-Approved OT Form' : 'Half-Sheet OT Form';
     let uploadedPath = null;
     try {
-      // Find the current snapshot first so its old Storage image can be removed
-      // only after the replacement row has been saved successfully.
+      // Find only the existing snapshot for this exact form type + date set.
+      // Other dates remain untouched in the employee's historical archive.
       const {data: previousSnapshot, error: previousError} = await supabaseClient
         .from('ot_form_snapshots')
-        .select('id, image_path')
+        .select('id, image_path, archive_key')
         .eq('user_id', activeAccount.id)
-        .eq('form_type', formType)
+        .eq('archive_key', archiveKey)
         .maybeSingle();
       if (previousError) throw previousError;
 
@@ -5608,6 +5616,7 @@
       const row = {
         user_id: activeAccount.id,
         form_type: formType,
+        archive_key: archiveKey,
         title,
         employee_label: String(payload.employeeLabel || '').slice(0, 180),
         form_dates: formDates,
@@ -5617,22 +5626,24 @@
         image_mime: uploaded.mime,
         saved_at: savedAt
       };
-      // The database unique key (user_id, form_type) makes each form type a
-      // single replaceable snapshot. Screenshot and Save/Print both update it.
+      // The database unique key (user_id, archive_key) makes the same date set
+      // replaceable while preserving snapshots saved for other dates.
       const {data, error} = await supabaseClient
         .from('ot_form_snapshots')
-        .upsert(row, {onConflict: 'user_id,form_type'})
+        .upsert(row, {onConflict: 'user_id,archive_key'})
         .select('*')
         .single();
       if (error) throw error;
 
       // The replacement is now safely stored; remove the superseded image.
       if (previousSnapshot?.image_path && previousSnapshot.image_path !== uploaded.path) {
-        await removePrivateImage(previousSnapshot.image_path);
+        try { await removePrivateImage(previousSnapshot.image_path); }
+        catch (cleanupError) { console.warn('The new OT snapshot was saved, but its previous image could not be cleaned up.', cleanupError); }
       }
       const snapshot = {
         id: data.id,
         formType: data.form_type,
+        archiveKey: data.archive_key || archiveKey,
         title: data.title,
         employeeLabel: data.employee_label || '',
         formDates: data.form_dates || [],
@@ -5644,13 +5655,16 @@
         imagePath: data.image_path,
         imageData: signedImageUrl
       };
-      otFormSnapshotCache = [snapshot, ...otFormSnapshotCache.filter(item => item.formType !== formType)].sort((a, b) =>
+      const replacedExisting = !!previousSnapshot;
+      otFormSnapshotCache = [snapshot, ...otFormSnapshotCache.filter(item => getOTFormSnapshotArchiveKey(item) !== archiveKey)].sort((a, b) =>
         String(b.savedAt || '').localeCompare(String(a.savedAt || ''))
       );
       renderCalendar();
-      const actionMessage = `Updated your existing ${title} snapshot in the online Attendance Calendar.`;
+      const actionMessage = replacedExisting
+        ? `Updated the existing ${title} snapshot for ${archiveDates.join(', ') || 'this date'} in the online Attendance Calendar.`
+        : `Saved a new ${title} snapshot for ${archiveDates.join(', ') || 'this date'} in the online Attendance Calendar.`;
       sendOTSnapshotResult(frame, requestId, true, actionMessage);
-      showToast(`${title} snapshot updated successfully.`);
+      showToast(replacedExisting ? `${title} snapshot updated successfully.` : `${title} snapshot saved successfully.`);
     } catch (error) {
       if (uploadedPath) await removePrivateImage(uploadedPath);
       console.error('Unable to save OT form snapshot to Supabase:', error);
