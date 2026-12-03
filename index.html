@@ -5337,10 +5337,9 @@
       <button aria-label="Close password settings" class="close-btn" data-close="adminPasswordModal" type="button">×</button>
     </div>
     <div class="modal-body">
-      <p class="profile-modal-note">Enter your current password, then choose a new one. This only changes your sign-in password; your Super Admin role and account access remain unchanged.</p>
+      <p class="profile-modal-note">Choose a new password for the Super Admin account currently signed in. Your role and account access will remain unchanged.</p>
       <div class="profile-feedback" id="adminPasswordFeedback" role="status" aria-live="polite"></div>
       <div class="form-grid">
-        <div class="form-field full"><label for="adminCurrentPassword">Current password</label><input autocomplete="current-password" class="control" id="adminCurrentPassword" required type="password" placeholder="Enter your current password"/></div>
         <div class="form-field full"><label for="adminNewPassword">New password</label><input autocomplete="new-password" class="control" id="adminNewPassword" minlength="8" required type="password" placeholder="At least 8 characters"/><div class="hint">Use at least 8 characters. Avoid reusing a password from another site.</div></div>
         <div class="form-field full"><label for="adminConfirmPassword">Confirm new password</label><input autocomplete="new-password" class="control" id="adminConfirmPassword" minlength="8" required type="password" placeholder="Enter the new password again"/></div>
       </div>
@@ -6004,30 +6003,19 @@
     $('adminPasswordFeedback').classList.remove('show');
     delete $('adminPasswordFeedback').dataset.kind;
     openModal('adminPasswordModal');
-    setTimeout(() => $('adminCurrentPassword').focus(), 0);
+    setTimeout(() => $('adminNewPassword').focus(), 0);
   }
 
   async function saveAdminPassword(event) {
     event.preventDefault();
     if (!activeAccount || activeAccount.role !== 'superuser') return;
 
-    const currentPassword = $('adminCurrentPassword').value;
     const newPassword = $('adminNewPassword').value;
     const confirmPassword = $('adminConfirmPassword').value;
     const button = $('saveAdminPasswordBtn');
 
-    if (!currentPassword) {
-      showAdminPasswordFeedback('Please enter your current password.');
-      $('adminCurrentPassword').focus();
-      return;
-    }
     if (newPassword.length < 8) {
       showAdminPasswordFeedback('Your new password must contain at least 8 characters.');
-      $('adminNewPassword').focus();
-      return;
-    }
-    if (newPassword === currentPassword) {
-      showAdminPasswordFeedback('Your new password must be different from your current password.');
       $('adminNewPassword').focus();
       return;
     }
@@ -6042,18 +6030,14 @@
     button.textContent = 'Updating…';
     try {
       const {error} = await supabaseClient.auth.updateUser({
-        password: newPassword,
-        current_password: currentPassword
+        password: newPassword
       });
       if (error) throw error;
       closeModal('adminPasswordModal');
       showToast('Super Admin password updated successfully.');
     } catch (error) {
       console.error('Could not update the Super Admin password:', error);
-      const message = /current password|invalid login credentials|password is incorrect/i.test(error.message || '')
-        ? 'Your current password is incorrect. Please check it and try again.'
-        : (error.message || 'The password could not be changed. Please try again.');
-      showAdminPasswordFeedback(message);
+      showAdminPasswordFeedback(error.message || 'The password could not be changed. Please try again.');
     } finally {
       button.disabled = false;
       button.textContent = originalLabel;
