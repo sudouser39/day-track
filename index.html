@@ -95,12 +95,15 @@
     .panel-head { padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--line); }
     .panel-title { margin: 0; color: var(--navy); font-size: 15px; font-weight: 850; }
     .panel-caption { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
-    .filters { display: flex; gap: 9px; align-items: center; }
+    .filters { display: flex; gap: 9px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
     .search-wrap { position: relative; }
     .search-wrap span { position: absolute; top: 50%; left: 11px; transform: translateY(-50%); color: #8999aa; font-size: 14px; }
     .control { border: 1px solid #dce5ed; border-radius: 9px; background: #fff; padding: 9px 11px; color: var(--ink); outline: none; font-size: 11px; min-height: 36px; }
     .control:focus { border-color: #81add1; box-shadow: 0 0 0 3px rgba(52,120,183,.10); }
     .search-input { padding-left: 31px; width: 210px; }
+    .date-range-filters { display: flex; align-items: center; gap: 8px; }
+    .date-filter { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .date-filter .control { width: 145px; padding: 9px 8px; font-size: 10px; }
     .records-layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; align-items: stretch; min-width: 0; }
     .records-table-area { min-width: 0; }
     .table-wrap { overflow-x: auto; }
@@ -310,10 +313,12 @@
       .detail-pane { border-left: 0; border-top: 1px solid var(--line); }
       .detail-placeholder { min-height: 190px; }
       .detail-pane-content { max-height: none; }
-      .filters { width: 100%; }
-      .search-wrap { flex: 1; }
+      .filters { width: 100%; align-items: stretch; }
+      .search-wrap { flex: 1 1 100%; }
       .search-input { width: 100%; }
-      .filters input[type="month"] { width: 125px; }
+      .date-range-filters { width: 100%; }
+      .date-filter { flex: 1; min-width: 0; }
+      .date-filter .control { width: 100%; min-width: 0; }
       .modal-backdrop { padding: 10px; align-items: flex-end; }
       .modal, .modal.wide { width: 100%; max-height: calc(100vh - 20px); border-radius: 17px 17px 12px 12px; }
       .modal-body { padding: 17px; }
@@ -559,10 +564,12 @@
       .stat-value { font-size: 19px; }
       .stat-note { display: none; }
       .panel-head { padding: 12px; align-items: flex-start; flex-direction: column; }
-      .filters { width: 100%; }
-      .search-wrap { flex: 1; }
+      .filters { width: 100%; align-items: stretch; }
+      .search-wrap { flex: 1 1 100%; }
       .search-input { width: 100%; }
-      .filters input[type="month"] { width: 126px; }
+      .date-range-filters { width: 100%; gap: 8px; }
+      .date-filter { flex: 1; min-width: 0; flex-direction: column; align-items: stretch; gap: 4px; }
+      .date-filter .control { width: 100%; min-width: 0; }
       .detail-pane { border-top-color: var(--line); }
       .modal-backdrop { padding: 10px; align-items: flex-end; }
       .modal, .modal.wide { width: 100%; max-height: calc(100vh - 20px); border-radius: 11px 11px 8px 8px; }
@@ -1827,9 +1834,12 @@
 <section class="panel">
 <div class="panel-head">
 <div><h3 class="panel-title">Attendance Records</h3><p class="panel-caption">Select any row to view its details in the panel beside the table.</p></div>
-<div class="filters">
+<div class="filters" aria-label="Filter attendance records">
 <div class="search-wrap"><span>⌕</span><input class="control search-input" id="searchInput" placeholder="Search description or date…" type="search"/></div>
-<input aria-label="Filter by month" class="control" id="monthFilter" type="month"/>
+<div class="date-range-filters" role="group" aria-label="Attendance date range">
+<label class="date-filter" for="dateFromFilter"><span>From</span><input aria-label="From date" class="control" id="dateFromFilter" type="date"/></label>
+<label class="date-filter" for="dateToFilter"><span>To</span><input aria-label="To date" class="control" id="dateToFilter" type="date"/></label>
+</div>
 </div>
 </div>
 <div class="records-layout">
@@ -4112,6 +4122,33 @@
 &lt;/script&gt;&lt;script&gt;
       (() =&gt; {
         const $ = (id) =&gt; document.getElementById(id);
+        let daytrackUserProfile = { displayName: &#x27;&#x27;, position: &#x27;&#x27; };
+        function applyDaytrackProfileToFirstRow() {
+          const firstRow = document.querySelector(&#x27;#preRows .pre-row&#x27;);
+          if (!firstRow) return;
+          const nameInput = firstRow.querySelector(&#x27;[data-name=&quot;name&quot;]&#x27;);
+          const positionInput = firstRow.querySelector(&#x27;[data-name=&quot;position&quot;]&#x27;);
+          const nameValue = String(daytrackUserProfile.displayName || &#x27;&#x27;).trim().toUpperCase();
+          const positionValue = String(daytrackUserProfile.position || &#x27;&#x27;).trim().toUpperCase();
+          if (nameInput &amp;&amp; (!nameInput.value.trim() || nameInput.value.trim() === nameInput.dataset.daytrackAutofill || nameInput.dataset.daytrackAutofill === undefined)) {
+            nameInput.value = nameValue;
+            nameInput.dataset.daytrackAutofill = nameValue;
+          }
+          if (positionInput &amp;&amp; (!positionInput.value.trim() || positionInput.value.trim() === positionInput.dataset.daytrackAutofill || positionInput.dataset.daytrackAutofill === undefined)) {
+            positionInput.value = positionValue;
+            positionInput.dataset.daytrackAutofill = positionValue;
+          }
+        }
+        window.addEventListener(&#x27;message&#x27;, (event) =&gt; {
+          if (event.source !== window.parent || !event.data || event.data.type !== &#x27;daytrack-user-profile&#x27;) return;
+          const nextProfile = event.data.profile || {};
+          daytrackUserProfile = {
+            displayName: String(nextProfile.displayName || &#x27;&#x27;).trim(),
+            position: String(nextProfile.position || &#x27;&#x27;).trim()
+          };
+          applyDaytrackProfileToFirstRow();
+          if (typeof renderPre === &#x27;function&#x27;) renderPre();
+        });
         const escapeHTML = (value) =&gt;
           String(value ?? &quot;&quot;).replace(
             /[&amp;&lt;&gt;&quot;&#x27;]/g,
@@ -4158,6 +4195,15 @@
         &lt;div class=&quot;field&quot;&gt;&lt;label&gt;TOTAL OT HRS. (EDITABLE)&lt;/label&gt;&lt;input data-name=&quot;hours&quot; type=&quot;number&quot; step=&quot;0.01&quot; min=&quot;0&quot; title=&quot;Automatically calculated from the time fields; you can edit this value&quot;&gt;&lt;/div&gt;
         ${field(&quot;REMARKS&quot;, &quot;remarks&quot;, &quot;text&quot;)}
       &lt;/div&gt;`;
+          const isFirstEmployeeEntry = $(&quot;preRows&quot;).children.length === 0;
+          if (isFirstEmployeeEntry) {
+            const nameInput = row.querySelector(&#x27;[data-name=&quot;name&quot;]&#x27;);
+            const positionInput = row.querySelector(&#x27;[data-name=&quot;position&quot;]&#x27;);
+            nameInput.value = String(daytrackUserProfile.displayName || &#x27;&#x27;).trim().toUpperCase();
+            positionInput.value = String(daytrackUserProfile.position || &#x27;&#x27;).trim().toUpperCase();
+            nameInput.dataset.daytrackAutofill = nameInput.value;
+            positionInput.dataset.daytrackAutofill = positionInput.value;
+          }
           $(&quot;preRows&quot;).appendChild(row);
           updatePreNumbers();
           // Keep the newly added employee visible inside the scrollable employee list.
@@ -5290,6 +5336,7 @@
       <div class="profile-feedback" id="profileSettingsFeedback" role="status" aria-live="polite"></div>
       <div class="form-grid">
         <div class="form-field full"><label for="profileDisplayName">Full name</label><input autocomplete="name" class="control" id="profileDisplayName" maxlength="70" required type="text" placeholder="Your full name"/></div>
+        <div class="form-field full"><label for="profilePosition">Position / Job title</label><input autocomplete="organization-title" class="control" id="profilePosition" maxlength="80" required type="text" placeholder="e.g. Operations Associate"/><div class="hint">Used to automatically fill Employee Entry 1 in the Pre-Approved OT Form Generator.</div></div>
         <div class="form-field"><label for="profileUsername">Username</label><input autocomplete="username" class="control" id="profileUsername" maxlength="24" minlength="3" pattern="[A-Za-z0-9_.\-]{3,24}" required type="text"/><div class="hint">3–24 letters, numbers, dots, underscores, or hyphens.</div></div>
         <div class="form-field"><label for="profileEmail">Email address</label><input autocomplete="email" class="control" id="profileEmail" maxlength="120" type="email" required placeholder="name@example.com"/><div class="hint">Changing your email requires confirmation from the new address.</div></div>
         <div class="profile-section-title">CHANGE PASSWORD <span style="font-weight:600;letter-spacing:0;text-transform:none">· optional</span></div>
@@ -5740,6 +5787,7 @@
       id: profile.id,
       username: profile.username,
       displayName: profile.display_name || profile.username,
+      position: profile.position || '',
       email: profile.email || '',
       role: profile.role === 'superuser' ? 'superuser' : 'user',
       status: profile.approval_status,
@@ -5752,7 +5800,7 @@
   async function fetchProfileForUser(userId) {
     const {data, error} = await supabaseClient
       .from('profiles')
-      .select('id, username, display_name, email, role, approval_status, created_at, last_login_at, last_active_at')
+      .select('id, username, display_name, position, email, role, approval_status, created_at, last_login_at, last_active_at')
       .eq('id', userId)
       .maybeSingle();
     if (error) throw error;
@@ -5841,6 +5889,7 @@
   async function openRegularWorkspace(account) {
     if (!account || account.status !== 'approved') { showAuthScreen(); return; }
     activeAccount = account;
+    syncOTFormAccountProfile();
     $('authScreen').classList.add('hidden');
     $('adminShell').classList.add('hidden');
     $('appShell').classList.remove('hidden');
@@ -5937,6 +5986,21 @@
     menu.hidden = !opening;
     $('sidebarAccountTrigger').setAttribute('aria-expanded', String(opening));
   }
+  function syncOTFormAccountProfile() {
+    const frame = $('otFormsFrame');
+    if (!frame || !frame.contentWindow || !activeAccount || activeAccount.role !== 'user') return;
+    try {
+      frame.contentWindow.postMessage({
+        type: 'daytrack-user-profile',
+        profile: {
+          displayName: activeAccount.displayName || '',
+          position: activeAccount.position || ''
+        }
+      }, '*');
+    } catch (error) {
+      console.warn('Could not sync the account profile to the OT Form Generator.', error);
+    }
+  }
   function showProfileFeedback(message, kind = 'error') {
     const box = $('profileSettingsFeedback');
     box.textContent = message;
@@ -5954,6 +6018,7 @@
     closeSidebarAccountMenu();
     clearProfileFeedback();
     $('profileDisplayName').value = activeAccount.displayName || '';
+    $('profilePosition').value = activeAccount.position || '';
     $('profileUsername').value = activeAccount.username || '';
     $('profileEmail').value = activeAccount.email || '';
     $('profileNewPassword').value = '';
@@ -5965,11 +6030,13 @@
     event.preventDefault();
     if (!activeAccount || activeAccount.role !== 'user') return;
     const displayName = $('profileDisplayName').value.trim();
+    const position = $('profilePosition').value.trim();
     const username = $('profileUsername').value.trim().toLowerCase();
     const email = $('profileEmail').value.trim().toLowerCase();
     const newPassword = $('profileNewPassword').value;
     const confirmPassword = $('profileConfirmPassword').value;
     if (!displayName) { showProfileFeedback('Please enter your full name.'); $('profileDisplayName').focus(); return; }
+    if (!position) { showProfileFeedback('Please enter your position or job title.'); $('profilePosition').focus(); return; }
     if (!/^[a-z0-9_.-]{3,24}$/i.test(username)) { showProfileFeedback('Username must be 3–24 characters using letters, numbers, dots, underscores, or hyphens.'); $('profileUsername').focus(); return; }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showProfileFeedback('Please enter a valid email address.'); $('profileEmail').focus(); return; }
     if (newPassword || confirmPassword) {
@@ -5978,9 +6045,9 @@
     }
     const {data:updatedProfile, error:profileError} = await supabaseClient
       .from('profiles')
-      .update({display_name:displayName, username})
+      .update({display_name:displayName, position, username})
       .eq('id', activeAccount.id)
-      .select('id, username, display_name, email, role, approval_status, created_at, last_login_at, last_active_at')
+      .select('id, username, display_name, position, email, role, approval_status, created_at, last_login_at, last_active_at')
       .single();
     if (profileError) {
       console.error(profileError);
@@ -5999,6 +6066,7 @@
     }
     activeAccount = profileToAccount(updatedProfile);
     refreshSidebarAccount(activeAccount);
+    syncOTFormAccountProfile();
     closeModal('profileSettingsModal');
     showToast(`Account details updated successfully.${emailMessage}`);
   }
@@ -6200,6 +6268,8 @@
     $('sidebarAccountTrigger').addEventListener('click', toggleSidebarAccountMenu);
     $('openAccountSettings').addEventListener('click', openProfileSettings);
     $('profileSettingsForm').addEventListener('submit', saveProfileSettings);
+    const otProfileFrame = $('otFormsFrame');
+    if (otProfileFrame) otProfileFrame.addEventListener('load', syncOTFormAccountProfile);
     $('regularLogoutBtn').addEventListener('click', logout);
     $('adminLogoutBtn').addEventListener('click', logout);
     document.addEventListener('click', event => {
@@ -6740,12 +6810,16 @@
     } else { $('latestDate').textContent = '—'; $('latestTime').textContent = 'No records yet'; }
 
     const query = $('searchInput').value.trim().toLowerCase();
-    const month = $('monthFilter').value;
-    const filtered = sorted.filter(r => {
-      const matchesMonth = !month || r.date.startsWith(month);
+    const fromDate = $('dateFromFilter').value;
+    const toDate = $('dateToFilter').value;
+    const invalidDateRange = !!(fromDate && toDate && fromDate > toDate);
+    const filtered = invalidDateRange ? [] : sorted.filter(r => {
+      const matchesFromDate = !fromDate || r.date >= fromDate;
+      const matchesToDate = !toDate || r.date <= toDate;
       const haystack = `${r.date} ${formatDate(r.date)} ${r.description || ''}`.toLowerCase();
-      return matchesMonth && (!query || haystack.includes(query));
+      return matchesFromDate && matchesToDate && (!query || haystack.includes(query));
     });
+    if (activeDetailId && !filtered.some(r => r.id === activeDetailId)) resetDetailPane();
     $('attendanceBody').innerHTML = filtered.map(r => `
       <tr class="${activeDetailId === r.id ? 'is-selected' : ''}" data-open-id="${escapeHTML(r.id)}" tabindex="0" aria-label="View attendance for ${escapeHTML(formatDate(r.date))}" aria-selected="${activeDetailId === r.id}">
         <td class="date-cell"><strong>${escapeHTML(formatDate(r.date,{month:'short',day:'numeric',year:'numeric'}))}</strong><small>${escapeHTML(parseDate(r.date).toLocaleDateString('en-PH',{weekday:'long'}))}</small></td>
@@ -6758,7 +6832,8 @@
     $('emptyState').classList.toggle('hidden', filtered.length > 0);
     $('tableWrap').classList.toggle('hidden', filtered.length === 0);
     if (records.length === 0) $('emptyState').querySelector('p').textContent = 'Your attendance history will appear here. Start by adding your first attendance record.';
-    else if (filtered.length === 0) $('emptyState').querySelector('p').textContent = 'No records match your search or selected month. Try changing your filters.';
+    else if (invalidDateRange) $('emptyState').querySelector('p').textContent = 'The From date must be on or before the To date. Please adjust your date range.';
+    else if (filtered.length === 0) $('emptyState').querySelector('p').textContent = 'No records match your search or selected date range. Try changing your filters.';
     renderDashboard();
   }
 
@@ -6867,7 +6942,8 @@
       const existing = findRecordForDate(requestedDate);
       if (existing) {
         $('searchInput').value = '';
-        $('monthFilter').value = '';
+        $('dateFromFilter').value = '';
+    $('dateToFilter').value = '';
         render();
         openDetail(existing.id);
         showToast(`Attendance for ${formatDate(requestedDate)} already exists. You can edit or delete it.`);
@@ -7164,14 +7240,16 @@
     if (!existing) { updateAttendanceDateConflict(); return; }
     closeModal('attendanceModal');
     $('searchInput').value = '';
-    $('monthFilter').value = '';
+    $('dateFromFilter').value = '';
+    $('dateToFilter').value = '';
     render();
     setView('attendance');
     openDetail(existing.id);
     showToast('Existing attendance opened. You can edit or delete it.');
   });
   $('searchInput').addEventListener('input', render);
-  $('monthFilter').addEventListener('change', render);
+  $('dateFromFilter').addEventListener('change', render);
+  $('dateToFilter').addEventListener('change', render);
   $('detailContent').addEventListener('click', event => {
     const photo = event.target.closest('.zoomable-photo');
     if (photo) openPhotoLightbox(photo.src, photo.alt || 'Attendance photo');
@@ -7292,7 +7370,8 @@
   $('dashboardViewAll').addEventListener('click', () => {
     // View All opens the complete attendance history, not a filtered subset.
     $('searchInput').value = '';
-    $('monthFilter').value = '';
+    $('dateFromFilter').value = '';
+    $('dateToFilter').value = '';
     render();
     setView('attendance');
     window.scrollTo({top: 0, behavior: 'instant'});
@@ -7360,7 +7439,8 @@
     if (!button) return;
     setView('attendance');
     $('searchInput').value = '';
-    $('monthFilter').value = '';
+    $('dateFromFilter').value = '';
+    $('dateToFilter').value = '';
     render();
     openDetail(button.dataset.calendarAttendance);
   });
