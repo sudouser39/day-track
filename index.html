@@ -2299,6 +2299,14 @@
       .preview-actions .preview-format {
         white-space: nowrap;
       }
+      .ot-forms-shell #halfsheet-panel .preview-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+        min-width: 0;
+      }
       .screenshot-btn {
         padding: 8px 11px;
         white-space: nowrap;
@@ -3958,6 +3966,1036 @@
       }
       .paper-wrap .paper { cursor:zoom-in; }
       .paper-wrap .paper:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+
+
+      /* Half-Sheet workspace: give the editor more room and keep its actions accessible. */
+      .ot-forms-shell #halfsheet-panel .work-grid {
+        grid-template-columns: minmax(410px, 48%) minmax(0, 1fr);
+      }
+      .ot-forms-shell #halfsheet-panel .editor {
+        overflow-x: hidden;
+        overflow-y: auto;
+        scrollbar-gutter: stable;
+      }
+      .ot-forms-shell #halfsheet-panel .half-actions-row {
+        position: sticky;
+        bottom: 0;
+        z-index: 25;
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr));
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+        min-width: 0;
+        flex: 0 0 auto;
+        margin-top: 10px;
+        padding: 12px 0 5px;
+        background: var(--panel);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -7px 14px rgba(21, 40, 60, .045);
+      }
+      .ot-forms-shell #halfsheet-panel .half-actions-row .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+        margin: 0;
+        padding: 10px 9px;
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+      }
+      .ot-forms-shell #halfsheet-panel .half-actions-row .btn:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .ot-forms-shell #halfsheet-panel .half-date-range-card .btn-row .btn {
+        width: 100%;
+      }
+      @media (max-width: 1100px) and (min-width: 901px) {
+        .ot-forms-shell #halfsheet-panel .work-grid {
+          grid-template-columns: minmax(390px, 47%) minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 900px) {
+        .ot-forms-shell #halfsheet-panel .half-actions-row {
+          position: static;
+          grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+        }
+        .ot-forms-shell #halfsheet-panel .work-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ot-forms-shell #halfsheet-panel .editor {
+          overflow: visible;
+        }
+        .ot-forms-shell #halfsheet-panel .half-actions-row {
+          position: static;
+          padding: 8px 0 2px;
+          box-shadow: none;
+        }
+      }
+
+      
+      /* Keep the Half-Sheet editor compact until daily rows are needed. */
+      .ot-forms-shell #halfsheet-panel .half-daily-toggle-row {
+        margin: 13px 0 8px;
+      }
+      .ot-forms-shell #halfsheet-panel .half-daily-toggle-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 14px;
+        text-align: left;
+      }
+      .ot-forms-shell #halfsheet-panel .half-daily-toggle-state {
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .ot-forms-shell #halfsheet-panel .half-daily-entries-panel[hidden] {
+        display: none !important;
+      }
+
+      /* Keep Half-Sheet action buttons fully opaque: the global glass theme uses translucent controls. */
+      .ot-forms-shell #halfsheet-panel .half-actions-row {
+        background: var(--panel) !important;
+        isolation: isolate;
+      }
+      .ot-forms-shell #halfsheet-panel .half-actions-row .btn {
+        opacity: 1 !important;
+        background-image: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-clip: padding-box !important;
+        box-shadow: 0 2px 5px rgba(20, 40, 60, .10) !important;
+      }
+      .ot-forms-shell #halfsheet-panel #addHalfRow {
+        background: #e8f1fb !important;
+        border: 1px solid #bdd2e6 !important;
+        color: #24445e !important;
+      }
+      .ot-forms-shell #halfsheet-panel #addHalfRow:hover {
+        background: #dbeaf8 !important;
+      }
+      .ot-forms-shell #halfsheet-panel #printHalf {
+        background: #245a81 !important;
+        border: 1px solid #245a81 !important;
+        color: #ffffff !important;
+      }
+      .ot-forms-shell #halfsheet-panel #printHalf:hover {
+        background: #1c496a !important;
+      }
+      .ot-forms-shell #halfsheet-panel #clearHalf {
+        background: #fff0f0 !important;
+        border: 1px solid #efcaca !important;
+        color: #9b3434 !important;
+      }
+      .ot-forms-shell #halfsheet-panel #clearHalf:hover {
+        background: #ffe2e2 !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #addHalfRow {
+        background: #243d52 !important;
+        border-color: #466985 !important;
+        color: #e1effb !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #addHalfRow:hover {
+        background: #2b4a63 !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #printHalf {
+        background: #397ba8 !important;
+        border-color: #5596c2 !important;
+        color: #ffffff !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #printHalf:hover {
+        background: #4689b7 !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #clearHalf {
+        background: #492a30 !important;
+        border-color: #80515a !important;
+        color: #ffdadd !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #clearHalf:hover {
+        background: #5a333a !important;
+      }
+
+      /* DAYTRACK HALF-SHEET ACTION BAR LAYOUT V2 */
+      .ot-forms-shell #halfsheet-panel .half-actions-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-areas:
+          &quot;add clear&quot;;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        margin: 14px 0 4px;
+        padding: 12px;
+        position: static;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel) !important;
+        box-shadow: none !important;
+        isolation: isolate;
+      }
+      .ot-forms-shell #halfsheet-panel .half-actions-row .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        margin: 0;
+        padding: 10px 12px;
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 750;
+        line-height: 1.25;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+        opacity: 1 !important;
+        background-image: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-clip: padding-box !important;
+        box-shadow: 0 2px 5px rgba(20, 40, 60, .10) !important;
+        transform: none;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #printHalf {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        min-width: 0;
+        margin: 0;
+        padding: 8px 11px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 750;
+        line-height: 1.2;
+        white-space: nowrap;
+        opacity: 1 !important;
+        background-image: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      .ot-forms-shell #halfsheet-panel #addHalfRow { grid-area: add; }
+      .ot-forms-shell #halfsheet-panel #clearHalf { grid-area: clear; }
+      .ot-forms-shell #halfsheet-panel .half-actions-row .btn:hover {
+        filter: brightness(.97);
+        transform: translateY(-1px);
+      }
+      .ot-forms-shell #halfsheet-panel .half-actions-row .btn:active {
+        transform: translateY(0);
+      }
+      .ot-forms-shell #halfsheet-panel .half-actions-row .btn:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 2px;
+      }
+      @media (max-width: 360px) {
+        .ot-forms-shell #halfsheet-panel .half-actions-row {
+          grid-template-columns: minmax(0, 1fr) !important;
+          grid-template-areas:
+            &quot;add&quot;
+            &quot;clear&quot;;
+        }
+      }
+      @media (min-width: 901px) {
+        .ot-forms-shell #halfsheet-panel .half-actions-row {
+          position: static;
+        }
+      }
+
+
+      /* Half-Sheet primary actions: use the same compact dimensions as Generate OT Entries. */
+      .ot-forms-shell #halfsheet-panel #addHalfRow,
+      .ot-forms-shell #halfsheet-panel #clearHalf,
+      .ot-forms-shell #halfsheet-panel .preview-actions #printHalf {
+        appearance: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 10px 13px !important;
+        border: 1px solid transparent !important;
+        border-radius: 8px !important;
+        background: var(--blue) !important;
+        color: #fff !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        line-height: 14px !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        box-shadow: 0 6px 16px rgba(36, 90, 129, .18), inset 0 1px 0 rgba(255,255,255,.2) !important;
+        opacity: 1 !important;
+        background-image: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      .ot-forms-shell #halfsheet-panel #addHalfRow:hover,
+      .ot-forms-shell #halfsheet-panel #clearHalf:hover,
+      .ot-forms-shell #halfsheet-panel .preview-actions #printHalf:hover {
+        filter: brightness(.96) !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #addHalfRow,
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #clearHalf,
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions #printHalf {
+        background: #4169ed !important;
+        color: #fff !important;
+        border-color: transparent !important;
+        box-shadow: 0 6px 18px rgba(65,105,237,.22), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #addHalfRow:hover,
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel #clearHalf:hover,
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions #printHalf:hover {
+        background: #5278f4 !important;
+      }
+
+      /* Half-Sheet export dropdown replaces the two separate preview actions. */
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        box-sizing: border-box !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        width: auto !important;
+        min-width: 176px !important;
+        max-width: 100% !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        margin: 0 !important;
+        padding: 0 34px 0 13px !important;
+        border: 1px solid transparent !important;
+        border-radius: 8px !important;
+        background-color: var(--blue) !important;
+        background-image:
+          linear-gradient(45deg, transparent 50%, #fff 50%),
+          linear-gradient(135deg, #fff 50%, transparent 50%) !important;
+        background-repeat: no-repeat !important;
+        background-position: calc(100% - 14px) 14px, calc(100% - 9px) 14px !important;
+        background-size: 5px 5px, 5px 5px !important;
+        color: #fff !important;
+        font: inherit !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        line-height: 14px !important;
+        cursor: pointer !important;
+        box-shadow: 0 6px 16px rgba(36, 90, 129, .18), inset 0 1px 0 rgba(255,255,255,.2) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction:hover {
+        filter: brightness(.96) !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction:focus-visible {
+        outline: 3px solid var(--blue) !important;
+        outline-offset: 2px !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction:disabled {
+        opacity: .65 !important;
+        cursor: wait !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #printHalf,
+      .ot-forms-shell #halfsheet-panel .preview-actions #captureHalf {
+        display: none !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction option {
+        background: #fff;
+        color: #203040;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction {
+        background-color: #4169ed !important;
+        color: #fff !important;
+        box-shadow: 0 6px 18px rgba(65,105,237,.22), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      }
+      @media (max-width: 560px) {
+        .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction {
+          min-width: 150px !important;
+          flex: 1 1 100% !important;
+        }
+      }
+    
+      /* Half-Sheet export picker: icon-only control with a readable adjacent label. */
+      .ot-forms-shell #halfsheet-panel .preview-actions .preview-format {
+        white-space: normal !important;
+        text-transform: none !important;
+        letter-spacing: .01em !important;
+        line-height: 1.2 !important;
+        flex: 0 1 auto !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        box-sizing: border-box !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 42px !important;
+        width: 42px !important;
+        min-width: 42px !important;
+        max-width: 42px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        border: 1px solid transparent !important;
+        border-radius: 8px !important;
+        background-color: var(--blue) !important;
+        background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 36 24&#x27;%3E%3Cpath d=&#x27;M3 7.5h5l2-3h8l2 3h4v12H3z&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23ffffff&#x27; stroke-width=&#x27;1.8&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3Ccircle cx=&#x27;13.5&#x27; cy=&#x27;13.5&#x27; r=&#x27;3.2&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23ffffff&#x27; stroke-width=&#x27;1.8&#x27;/%3E%3Cpath d=&#x27;m27 10 3.5 3.5L34 10&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23ffffff&#x27; stroke-width=&#x27;1.8&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27;/%3E%3C/svg%3E&quot;) !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: 29px 22px !important;
+        color: transparent !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+        text-indent: -9999px !important;
+        cursor: pointer !important;
+        box-shadow: 0 6px 16px rgba(36, 90, 129, .18), inset 0 1px 0 rgba(255,255,255,.2) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction:hover {
+        filter: brightness(.96) !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction:focus-visible {
+        outline: 3px solid var(--blue) !important;
+        outline-offset: 2px !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction:disabled {
+        opacity: .65 !important;
+        cursor: wait !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction option {
+        background: #fff !important;
+        color: #203040 !important;
+        font-size: 12px !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction {
+        background-color: #4169ed !important;
+        color: transparent !important;
+        box-shadow: 0 6px 18px rgba(65,105,237,.22), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      }
+      @media (max-width: 560px) {
+        .ot-forms-shell #halfsheet-panel .preview-actions {
+          flex-wrap: wrap !important;
+        }
+        .ot-forms-shell #halfsheet-panel .preview-actions .preview-format {
+          flex: 1 1 auto !important;
+          min-width: 0 !important;
+        }
+        .ot-forms-shell #halfsheet-panel .preview-actions #halfExportAction {
+          flex: 0 0 42px !important;
+          width: 42px !important;
+          min-width: 42px !important;
+        }
+      }
+    
+      /* Modern Pre-Approved export dropdown: compact chevron trigger and floating action menu. */
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-wrap {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        flex: 0 0 auto !important;
+        z-index: 90 !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-toggle {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1px solid transparent !important;
+        border-radius: 9px !important;
+        background: var(--blue) !important;
+        color: #fff !important;
+        box-shadow: 0 5px 14px rgba(52,120,183,.20), inset 0 1px 0 rgba(255,255,255,.18) !important;
+        cursor: pointer !important;
+        transition: background .16s ease, transform .16s ease, box-shadow .16s ease !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-toggle svg {
+        display: block !important;
+        width: 19px !important;
+        height: 19px !important;
+        transition: transform .18s ease !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-toggle[aria-expanded=&quot;true&quot;] svg {
+        transform: rotate(180deg) !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-toggle:hover {
+        background: #28699f !important;
+        transform: translateY(-1px) !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-toggle:focus-visible {
+        outline: 3px solid rgba(52,120,183,.30) !important;
+        outline-offset: 3px !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-toggle:disabled {
+        opacity: .65 !important;
+        cursor: wait !important;
+        transform: none !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu {
+        position: absolute !important;
+        top: calc(100% + 9px) !important;
+        right: 0 !important;
+        width: 238px !important;
+        max-width: min(238px, calc(100vw - 32px)) !important;
+        display: grid !important;
+        gap: 4px !important;
+        padding: 7px !important;
+        border: 1px solid #e2eaf2 !important;
+        border-radius: 13px !important;
+        background: #fff !important;
+        box-shadow: 0 16px 42px rgba(20,40,63,.20), 0 3px 10px rgba(20,40,63,.08) !important;
+        z-index: 200 !important;
+        animation: halfExportMenuIn .14s ease-out both !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu[hidden] {
+        display: none !important;
+      }
+      @keyframes halfExportMenuIn {
+        from { opacity: 0; transform: translateY(-4px) scale(.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-item {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 10px !important;
+        padding: 10px 9px !important;
+        border: 0 !important;
+        border-radius: 9px !important;
+        background: transparent !important;
+        color: #1d2c3c !important;
+        text-align: left !important;
+        cursor: pointer !important;
+        transition: background .14s ease, color .14s ease !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-item:hover,
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-item:focus-visible {
+        background: #edf5fc !important;
+        outline: none !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-item:focus-visible {
+        box-shadow: inset 0 0 0 2px rgba(52,120,183,.42) !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-icon {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 9px !important;
+        background: #eaf3fb !important;
+        color: #28699f !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-icon svg {
+        display: block !important;
+        width: 18px !important;
+        height: 18px !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-copy {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        flex-direction: column !important;
+        gap: 2px !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-copy strong {
+        color: inherit !important;
+        font-size: 12px !important;
+        font-weight: 750 !important;
+        line-height: 1.25 !important;
+      }
+      .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-copy small {
+        color: #718096 !important;
+        font-size: 10px !important;
+        font-weight: 500 !important;
+        line-height: 1.3 !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu {
+        border-color: #394a5d !important;
+        background: #202a36 !important;
+        box-shadow: 0 18px 44px rgba(0,0,0,.42) !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-item {
+        color: #edf4fb !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-item:hover,
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-item:focus-visible {
+        background: #2d3d50 !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-icon {
+        background: #304b68 !important;
+        color: #c5e1fb !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .preview-actions .half-export-menu-copy small {
+        color: #a8b6c5 !important;
+      }
+
+      /* Modern Half-Sheet export dropdown: compact chevron trigger and floating action menu. */
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-wrap {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        flex: 0 0 auto !important;
+        z-index: 90 !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-toggle {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 1px solid transparent !important;
+        border-radius: 9px !important;
+        background: var(--blue) !important;
+        color: #fff !important;
+        box-shadow: 0 5px 14px rgba(52,120,183,.20), inset 0 1px 0 rgba(255,255,255,.18) !important;
+        cursor: pointer !important;
+        transition: background .16s ease, transform .16s ease, box-shadow .16s ease !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-toggle svg {
+        display: block !important;
+        width: 19px !important;
+        height: 19px !important;
+        transition: transform .18s ease !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-toggle[aria-expanded=&quot;true&quot;] svg {
+        transform: rotate(180deg) !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-toggle:hover {
+        background: #28699f !important;
+        transform: translateY(-1px) !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-toggle:focus-visible {
+        outline: 3px solid rgba(52,120,183,.30) !important;
+        outline-offset: 3px !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-toggle:disabled {
+        opacity: .65 !important;
+        cursor: wait !important;
+        transform: none !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu {
+        position: absolute !important;
+        top: calc(100% + 9px) !important;
+        right: 0 !important;
+        width: 238px !important;
+        max-width: min(238px, calc(100vw - 32px)) !important;
+        display: grid !important;
+        gap: 4px !important;
+        padding: 7px !important;
+        border: 1px solid #e2eaf2 !important;
+        border-radius: 13px !important;
+        background: #fff !important;
+        box-shadow: 0 16px 42px rgba(20,40,63,.20), 0 3px 10px rgba(20,40,63,.08) !important;
+        z-index: 200 !important;
+        animation: halfExportMenuIn .14s ease-out both !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu[hidden] {
+        display: none !important;
+      }
+      @keyframes halfExportMenuIn {
+        from { opacity: 0; transform: translateY(-4px) scale(.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-item {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        gap: 10px !important;
+        padding: 10px 9px !important;
+        border: 0 !important;
+        border-radius: 9px !important;
+        background: transparent !important;
+        color: #1d2c3c !important;
+        text-align: left !important;
+        cursor: pointer !important;
+        transition: background .14s ease, color .14s ease !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-item:hover,
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-item:focus-visible {
+        background: #edf5fc !important;
+        outline: none !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-item:focus-visible {
+        box-shadow: inset 0 0 0 2px rgba(52,120,183,.42) !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-icon {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        border-radius: 9px !important;
+        background: #eaf3fb !important;
+        color: #28699f !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-icon svg {
+        display: block !important;
+        width: 18px !important;
+        height: 18px !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-copy {
+        display: flex !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        flex-direction: column !important;
+        gap: 2px !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-copy strong {
+        color: inherit !important;
+        font-size: 12px !important;
+        font-weight: 750 !important;
+        line-height: 1.25 !important;
+      }
+      .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-copy small {
+        color: #718096 !important;
+        font-size: 10px !important;
+        font-weight: 500 !important;
+        line-height: 1.3 !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu {
+        border-color: #394a5d !important;
+        background: #202a36 !important;
+        box-shadow: 0 18px 44px rgba(0,0,0,.42) !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-item {
+        color: #edf4fb !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-item:hover,
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-item:focus-visible {
+        background: #2d3d50 !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-icon {
+        background: #304b68 !important;
+        color: #c5e1fb !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #halfsheet-panel .preview-actions .half-export-menu-copy small {
+        color: #a8b6c5 !important;
+      }
+
+
+      /* DAYTRACK OT FORM SWITCHER: modern segmented buttons for both form types. */
+      .ot-forms-shell .tabs {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 7px;
+        width: min(100%, 720px);
+        margin: 0 0 18px;
+        padding: 6px;
+        border: 1px solid rgba(126, 153, 181, .24) !important;
+        border-radius: 15px;
+        background: rgba(226, 234, 243, .72);
+        box-shadow: inset 0 1px 2px rgba(31, 53, 76, .05);
+      }
+      .ot-forms-shell .tabs .tab {
+        position: relative;
+        display: flex;
+        min-width: 0;
+        min-height: 62px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 11px 16px;
+        border: 1px solid transparent !important;
+        border-radius: 11px !important;
+        background: transparent !important;
+        color: #536579 !important;
+        box-shadow: none !important;
+        text-align: left;
+        white-space: normal;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        transform: none;
+        transition: background .18s ease, color .18s ease, box-shadow .18s ease, border-color .18s ease;
+      }
+      .ot-forms-shell .tabs .tab:hover {
+        background: rgba(255, 255, 255, .78) !important;
+        border-color: rgba(126, 153, 181, .16) !important;
+        color: #243f59 !important;
+      }
+      .ot-forms-shell .tabs .tab.active {
+        background: linear-gradient(135deg, #245a81 0%, #2f719d 100%) !important;
+        border-color: rgba(36, 90, 129, .9) !important;
+        color: #ffffff !important;
+        box-shadow: 0 5px 13px rgba(36, 90, 129, .22), inset 0 1px 0 rgba(255,255,255,.16) !important;
+      }
+      .ot-forms-shell .tabs .tab .tab-title {
+        color: inherit !important;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.25;
+        letter-spacing: .01em;
+      }
+      .ot-forms-shell .tabs .tab small {
+        color: inherit !important;
+        font-size: 10px;
+        line-height: 1.3;
+        font-weight: 600;
+        opacity: .72;
+      }
+      .ot-forms-shell .tabs .tab.active small {
+        color: rgba(255,255,255,.86) !important;
+        opacity: 1;
+      }
+      .ot-forms-shell .tabs .tab:focus-visible {
+        outline: 3px solid rgba(49, 121, 174, .42);
+        outline-offset: 2px;
+      }
+      :root[data-theme=&quot;dark&quot;] .ot-forms-shell .tabs {
+        border-color: rgba(143, 166, 199, .19) !important;
+        background: rgba(16, 27, 41, .72);
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.2);
+      }
+      :root[data-theme=&quot;dark&quot;] .ot-forms-shell .tabs .tab {
+        color: #bdcadd !important;
+      }
+      :root[data-theme=&quot;dark&quot;] .ot-forms-shell .tabs .tab:hover {
+        background: rgba(67, 89, 119, .30) !important;
+        border-color: rgba(143, 166, 199, .15) !important;
+        color: #f2f6fc !important;
+      }
+      :root[data-theme=&quot;dark&quot;] .ot-forms-shell .tabs .tab.active {
+        background: linear-gradient(135deg, #285f88 0%, #367da9 100%) !important;
+        border-color: rgba(112, 169, 211, .34) !important;
+        color: #ffffff !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.13) !important;
+      }
+      :root[data-theme=&quot;dark&quot;] .ot-forms-shell .tabs .tab.active small {
+        color: rgba(255,255,255,.88) !important;
+      }
+      @media (max-width: 560px) {
+        .ot-forms-shell .tabs {
+          width: 100%;
+          gap: 5px;
+          padding: 5px;
+          margin-bottom: 14px;
+        }
+        .ot-forms-shell .tabs .tab {
+          min-height: 58px;
+          padding: 9px 10px;
+        }
+        .ot-forms-shell .tabs .tab .tab-title { font-size: 11px; }
+        .ot-forms-shell .tabs .tab small { font-size: 9px; }
+      }
+
+
+
+      /* Pre-Approved OT editor actions: match the modern Half-Sheet action buttons. */
+      .ot-forms-shell #preapproved-panel #addPreRow,
+      .ot-forms-shell #preapproved-panel #clearPre {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        min-height: 36px !important;
+        height: 36px !important;
+        padding: 10px 13px !important;
+        border: 1px solid #245a81 !important;
+        border-radius: 9px !important;
+        background: #245a81 !important;
+        background-image: none !important;
+        color: #ffffff !important;
+        font: inherit !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        line-height: 1.1 !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        opacity: 1 !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        box-shadow: 0 6px 16px rgba(36, 90, 129, .18), inset 0 1px 0 rgba(255,255,255,.18) !important;
+        cursor: pointer !important;
+        transition: background .16s ease, box-shadow .16s ease, transform .16s ease, filter .16s ease !important;
+      }
+      .ot-forms-shell #preapproved-panel #addPreRow:hover,
+      .ot-forms-shell #preapproved-panel #clearPre:hover {
+        background: #1c496a !important;
+        border-color: #1c496a !important;
+        filter: brightness(1.03) !important;
+        transform: translateY(-1px);
+      }
+      .ot-forms-shell #preapproved-panel #addPreRow:active,
+      .ot-forms-shell #preapproved-panel #clearPre:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 7px rgba(36, 90, 129, .16) !important;
+      }
+      .ot-forms-shell #preapproved-panel #addPreRow:focus-visible,
+      .ot-forms-shell #preapproved-panel #clearPre:focus-visible {
+        outline: 3px solid rgba(36, 90, 129, .28) !important;
+        outline-offset: 2px !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel #addPreRow,
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel #clearPre {
+        background: #4169ed !important;
+        border-color: transparent !important;
+        color: #ffffff !important;
+        box-shadow: 0 6px 18px rgba(65,105,237,.22), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel #addPreRow:hover,
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel #clearPre:hover {
+        background: #5278f4 !important;
+        border-color: transparent !important;
+      }
+      @media (max-width: 520px) {
+        .ot-forms-shell #preapproved-panel .btn-row #addPreRow,
+        .ot-forms-shell #preapproved-panel .btn-row #clearPre {
+          flex: 1 1 140px;
+          min-width: 0;
+        }
+      }
+
+      /* Pre-Approved action bar: mirror the Half-Sheet Add Date / Clear Form controls. */
+      .ot-forms-shell #preapproved-panel .pre-actions-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        align-items: stretch;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        margin: 14px 0 4px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--panel) !important;
+        box-shadow: none !important;
+        isolation: isolate;
+      }
+      .ot-forms-shell #preapproved-panel .pre-actions-row #addPreRow,
+      .ot-forms-shell #preapproved-panel .pre-actions-row #clearPre {
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 36px !important;
+        min-height: 36px !important;
+        margin: 0 !important;
+        padding: 10px 13px !important;
+        border: 1px solid transparent !important;
+        border-radius: 8px !important;
+        background: var(--blue) !important;
+        background-image: none !important;
+        color: #fff !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        line-height: 14px !important;
+        text-align: center !important;
+        white-space: nowrap !important;
+        box-shadow: 0 6px 16px rgba(36, 90, 129, .18), inset 0 1px 0 rgba(255,255,255,.2) !important;
+        opacity: 1 !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        cursor: pointer !important;
+        transition: filter .16s ease, transform .16s ease, box-shadow .16s ease !important;
+      }
+      .ot-forms-shell #preapproved-panel .pre-actions-row #addPreRow:hover,
+      .ot-forms-shell #preapproved-panel .pre-actions-row #clearPre:hover {
+        filter: brightness(.96) !important;
+        transform: translateY(-1px);
+      }
+      .ot-forms-shell #preapproved-panel .pre-actions-row #addPreRow:active,
+      .ot-forms-shell #preapproved-panel .pre-actions-row #clearPre:active {
+        transform: translateY(0);
+      }
+      .ot-forms-shell #preapproved-panel .pre-actions-row #addPreRow:focus-visible,
+      .ot-forms-shell #preapproved-panel .pre-actions-row #clearPre:focus-visible {
+        outline: 3px solid var(--blue) !important;
+        outline-offset: 2px !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .pre-actions-row #addPreRow,
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .pre-actions-row #clearPre {
+        background: #4169ed !important;
+        color: #fff !important;
+        border-color: transparent !important;
+        box-shadow: 0 6px 18px rgba(65,105,237,.22), inset 0 1px 0 rgba(255,255,255,.18) !important;
+      }
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .pre-actions-row #addPreRow:hover,
+      :root[data-theme=dark] .ot-forms-shell #preapproved-panel .pre-actions-row #clearPre:hover {
+        background: #5278f4 !important;
+      }
+      @media (max-width: 360px) {
+        .ot-forms-shell #preapproved-panel .pre-actions-row {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+      }
+
+
+      /* DAYTRACK OT WORKSPACE: balanced editor and preview columns for both forms. */
+      .ot-forms-shell #preapproved-panel .work-grid,
+      .ot-forms-shell #halfsheet-panel .work-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        align-items: stretch !important;
+        gap: clamp(10px, 1.2vw, 16px) !important;
+        width: 100% !important;
+        min-width: 0 !important;
+      }
+      .ot-forms-shell #preapproved-panel .work-grid > .editor,
+      .ot-forms-shell #preapproved-panel .work-grid > .preview-card,
+      .ot-forms-shell #halfsheet-panel .work-grid > .editor,
+      .ot-forms-shell #halfsheet-panel .work-grid > .preview-card {
+        box-sizing: border-box !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+      }
+      /* Keep both sides equal until the viewport is too narrow for a usable split. */
+      @media (max-width: 900px) {
+        .ot-forms-shell #preapproved-panel .work-grid,
+        .ot-forms-shell #halfsheet-panel .work-grid {
+          grid-template-columns: minmax(0, 1fr) !important;
+          height: auto !important;
+        }
+        .ot-forms-shell #preapproved-panel .work-grid > .editor,
+        .ot-forms-shell #preapproved-panel .work-grid > .preview-card,
+        .ot-forms-shell #halfsheet-panel .work-grid > .editor,
+        .ot-forms-shell #halfsheet-panel .work-grid > .preview-card {
+          width: 100% !important;
+          min-width: 0 !important;
+        }
+      }
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;app-shell ot-forms-shell&quot;&gt;&lt;nav aria-label=&quot;Overtime form workspace&quot; class=&quot;tabs&quot; role=&quot;tablist&quot;&gt;
 &lt;button aria-controls=&quot;preapproved-panel&quot; aria-selected=&quot;true&quot; class=&quot;tab active&quot; data-tab=&quot;preapproved&quot; id=&quot;preapprovedTab&quot; role=&quot;tab&quot; type=&quot;button&quot;&gt;
           &lt;span class=&quot;tab-title&quot;&gt;Pre-Approved OT Form&lt;/span&gt;
@@ -3994,13 +5032,11 @@
               In and Time End / Time Out. You can still manually edit the
               calculated value. Overnight shifts are supported.
             &lt;/p&gt;
-&lt;div class=&quot;btn-row&quot;&gt;
+&lt;div class=&quot;btn-row pre-actions-row&quot;&gt;
 &lt;button class=&quot;btn secondary&quot; id=&quot;addPreRow&quot; type=&quot;button&quot;&gt;
                 + Add employee
               &lt;/button&gt;
-&lt;button class=&quot;btn&quot; id=&quot;printPre&quot; type=&quot;button&quot;&gt;
-                Print / Save PDF
-              &lt;/button&gt;
+
 &lt;button class=&quot;btn secondary&quot; id=&quot;clearPre&quot; type=&quot;button&quot;&gt;
                 Clear form
               &lt;/button&gt;
@@ -4014,11 +5050,25 @@
 &lt;div class=&quot;preview-top&quot;&gt;
 &lt;h2&gt;Form preview&lt;/h2&gt;
 &lt;div class=&quot;preview-actions&quot;&gt;
-&lt;span class=&quot;preview-format&quot;&gt;LETTER · PORTRAIT&lt;/span&gt;
-
-&lt;button class=&quot;btn secondary screenshot-btn&quot; id=&quot;capturePre&quot; title=&quot;Save this dated record to the Daytrack archive and download a PNG copy&quot; type=&quot;button&quot;&gt;
-                  Screenshot
-                &lt;/button&gt;
+&lt;span class=&quot;preview-format&quot;&gt;Select Capture Options&lt;/span&gt;
+&lt;div class=&quot;half-export-menu-wrap&quot; id=&quot;preExportMenuWrap&quot;&gt;
+  &lt;button aria-label=&quot;Open capture options&quot; aria-controls=&quot;preExportMenu&quot; aria-expanded=&quot;false&quot; aria-haspopup=&quot;menu&quot; class=&quot;half-export-toggle&quot; id=&quot;preExportToggle&quot; title=&quot;Select capture options&quot; type=&quot;button&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;19&quot; height=&quot;19&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class=&quot;half-export-menu&quot; id=&quot;preExportMenu&quot; role=&quot;menu&quot; hidden&gt;
+    &lt;button class=&quot;half-export-menu-item&quot; data-pre-export-action=&quot;print&quot; role=&quot;menuitem&quot; type=&quot;button&quot;&gt;
+      &lt;span class=&quot;half-export-menu-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;path d=&quot;M17 11h.01&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class=&quot;half-export-menu-copy&quot;&gt;&lt;strong&gt;Print / Save PDF&lt;/strong&gt;&lt;small&gt;Open print and PDF options&lt;/small&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;half-export-menu-item&quot; data-pre-export-action=&quot;screenshot&quot; role=&quot;menuitem&quot; type=&quot;button&quot;&gt;
+      &lt;span class=&quot;half-export-menu-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M4 7.5A1.5 1.5 0 0 1 5.5 6h2l1.2-2h6.6l1.2 2h2A1.5 1.5 0 0 1 20 7.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12.5&quot; r=&quot;3.2&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class=&quot;half-export-menu-copy&quot;&gt;&lt;strong&gt;Screenshot&lt;/strong&gt;&lt;small&gt;Save a PNG copy to your device&lt;/small&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- Hidden action targets keep the existing capture and print routines available. --&gt;
+&lt;button class=&quot;btn&quot; id=&quot;printPre&quot; type=&quot;button&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot; style=&quot;display:none !important&quot;&gt;Print / Save PDF&lt;/button&gt;
+&lt;button class=&quot;btn secondary screenshot-btn&quot; id=&quot;capturePre&quot; title=&quot;Download a PNG screenshot to your device only; this does not save to the Daytrack archive&quot; type=&quot;button&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot; style=&quot;display:none !important&quot;&gt;Screenshot&lt;/button&gt;
 &lt;span aria-live=&quot;polite&quot; class=&quot;capture-status&quot; id=&quot;capturePreStatus&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -4066,35 +5116,60 @@
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div class=&quot;section-title&quot;&gt;Daily overtime entries&lt;/div&gt;
-&lt;div aria-label=&quot;Scrollable daily overtime entries&quot; class=&quot;half-rows-scroll&quot; id=&quot;halfRowsScroll&quot;&gt;
-&lt;div id=&quot;halfRows&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;section-title&quot;&gt;Generate OT entries by date range&lt;/div&gt;
+&lt;div class=&quot;row-card half-date-range-card&quot;&gt;
+  &lt;div class=&quot;row-fields&quot;&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;halfFromDate&quot;&gt;FROM DATE&lt;/label&gt;&lt;input id=&quot;halfFromDate&quot; type=&quot;date&quot;/&gt;&lt;/div&gt;
+    &lt;div class=&quot;field&quot;&gt;&lt;label for=&quot;halfToDate&quot;&gt;TO DATE&lt;/label&gt;&lt;input id=&quot;halfToDate&quot; type=&quot;date&quot;/&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;btn-row&quot;&gt;&lt;button class=&quot;btn&quot; id=&quot;generateHalfDates&quot; type=&quot;button&quot;&gt;Generate OT entries&lt;/button&gt;&lt;/div&gt;
+  &lt;p aria-live=&quot;polite&quot; class=&quot;footnote&quot; id=&quot;halfRangeStatus&quot; role=&quot;status&quot;&gt;Choose a starting date and ending date. Daytrack will generate entries only for dates with a saved Pre-Approved OT form for this employee.&lt;/p&gt;
 &lt;/div&gt;
-&lt;div class=&quot;btn-row&quot;&gt;
-&lt;button class=&quot;btn secondary&quot; id=&quot;addHalfRow&quot; type=&quot;button&quot;&gt;
-                + Add date
-              &lt;/button&gt;
-&lt;button class=&quot;btn&quot; id=&quot;printHalf&quot; type=&quot;button&quot;&gt;
-                Print / Save PDF
-              &lt;/button&gt;
-&lt;button class=&quot;btn secondary&quot; id=&quot;clearHalf&quot; type=&quot;button&quot;&gt;
-                Clear form
-              &lt;/button&gt;
+&lt;div class=&quot;half-daily-toggle-row&quot;&gt;
+  &lt;button aria-controls=&quot;halfDailyEntriesPanel&quot; aria-expanded=&quot;false&quot; class=&quot;btn secondary half-daily-toggle-btn&quot; id=&quot;toggleHalfDailyEntries&quot; type=&quot;button&quot;&gt;
+    &lt;span&gt;Daily Overtime Entries&lt;/span&gt;
+    &lt;span aria-hidden=&quot;true&quot; class=&quot;half-daily-toggle-state&quot; id=&quot;halfDailyEntriesToggleLabel&quot;&gt;Show entries ▼&lt;/span&gt;
+  &lt;/button&gt;
 &lt;/div&gt;
-&lt;p class=&quot;footnote&quot;&gt;
-              Hour totals are calculated automatically from the hour-category
-              fields. The IN and OUT times are displayed as entered.
-            &lt;/p&gt;
+&lt;div class=&quot;half-daily-entries-panel&quot; hidden id=&quot;halfDailyEntriesPanel&quot;&gt;
+  &lt;div class=&quot;section-title&quot;&gt;Daily overtime entries&lt;/div&gt;
+  &lt;div aria-label=&quot;Scrollable daily overtime entries&quot; class=&quot;half-rows-scroll&quot; id=&quot;halfRowsScroll&quot;&gt;
+    &lt;div id=&quot;halfRows&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;btn-row half-actions-row&quot;&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;addHalfRow&quot; type=&quot;button&quot;&gt;+ Add date&lt;/button&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;clearHalf&quot; type=&quot;button&quot;&gt;Clear form&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;footnote&quot;&gt;
+    Hour totals are calculated automatically from the hour-category
+    fields. The IN and OUT times are displayed as entered.
+  &lt;/p&gt;
+&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class=&quot;card preview-card&quot;&gt;
 &lt;div class=&quot;preview-top&quot;&gt;
 &lt;h2&gt;Form preview&lt;/h2&gt;
 &lt;div class=&quot;preview-actions&quot;&gt;
-&lt;span class=&quot;preview-format&quot;&gt;LETTER · PORTRAIT&lt;/span&gt;
+&lt;span class=&quot;preview-format&quot;&gt;Select Capture Options&lt;/span&gt;
 
-&lt;button class=&quot;btn secondary screenshot-btn&quot; id=&quot;captureHalf&quot; title=&quot;Save this dated record to the Daytrack archive and download a PNG copy&quot; type=&quot;button&quot;&gt;
-                  Screenshot
-                &lt;/button&gt;
+&lt;div class=&quot;half-export-menu-wrap&quot; id=&quot;halfExportMenuWrap&quot;&gt;
+  &lt;button aria-label=&quot;Open capture options&quot; aria-controls=&quot;halfExportMenu&quot; aria-expanded=&quot;false&quot; aria-haspopup=&quot;menu&quot; class=&quot;half-export-toggle&quot; id=&quot;halfExportToggle&quot; title=&quot;Select capture options&quot; type=&quot;button&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;19&quot; height=&quot;19&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;
+  &lt;/button&gt;
+  &lt;div class=&quot;half-export-menu&quot; id=&quot;halfExportMenu&quot; role=&quot;menu&quot; hidden&gt;
+    &lt;button class=&quot;half-export-menu-item&quot; data-half-export-action=&quot;print&quot; role=&quot;menuitem&quot; type=&quot;button&quot;&gt;
+      &lt;span class=&quot;half-export-menu-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;path d=&quot;M17 11h.01&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2.5&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class=&quot;half-export-menu-copy&quot;&gt;&lt;strong&gt;Print / Save PDF&lt;/strong&gt;&lt;small&gt;Open print and PDF options&lt;/small&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;half-export-menu-item&quot; data-half-export-action=&quot;screenshot&quot; role=&quot;menuitem&quot; type=&quot;button&quot;&gt;
+      &lt;span class=&quot;half-export-menu-icon&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M4 7.5A1.5 1.5 0 0 1 5.5 6h2l1.2-2h6.6l1.2 2h2A1.5 1.5 0 0 1 20 7.5v10a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12.5&quot; r=&quot;3.2&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;span class=&quot;half-export-menu-copy&quot;&gt;&lt;strong&gt;Screenshot&lt;/strong&gt;&lt;small&gt;Save a PNG copy to your device&lt;/small&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;!-- Hidden action targets are retained because the existing save routines use them for progress and status. --&gt;
+&lt;button class=&quot;btn&quot; id=&quot;printHalf&quot; type=&quot;button&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;Print / Save PDF&lt;/button&gt;
+&lt;button class=&quot;btn secondary screenshot-btn&quot; id=&quot;captureHalf&quot; title=&quot;Download a PNG screenshot to your device only; this does not save to the Daytrack archive&quot; type=&quot;button&quot; aria-hidden=&quot;true&quot; tabindex=&quot;-1&quot;&gt;Screenshot&lt;/button&gt;
 &lt;span aria-live=&quot;polite&quot; class=&quot;capture-status&quot; id=&quot;captureHalfStatus&quot; role=&quot;status&quot;&gt;&lt;/span&gt;
 &lt;/div&gt;
 &lt;/div&gt;
@@ -4122,7 +5197,7 @@
 &lt;/script&gt;&lt;script&gt;
       (() =&gt; {
         const $ = (id) =&gt; document.getElementById(id);
-        let daytrackUserProfile = { displayName: &#x27;&#x27;, position: &#x27;&#x27; };
+        let daytrackUserProfile = { displayName: &#x27;&#x27;, position: &#x27;&#x27;, department: &#x27;&#x27; };
         function applyDaytrackProfileToFirstRow() {
           const firstRow = document.querySelector(&#x27;#preRows .pre-row&#x27;);
           if (!firstRow) return;
@@ -4139,16 +5214,105 @@
             positionInput.dataset.daytrackAutofill = positionValue;
           }
         }
+        function applyDaytrackProfileToHalfSheet() {
+          const fields = [
+            [&#x27;halfName&#x27;, daytrackUserProfile.displayName],
+            [&#x27;halfPosition&#x27;, daytrackUserProfile.position],
+            [&#x27;halfDepartment&#x27;, daytrackUserProfile.department]
+          ];
+          fields.forEach(([id, rawValue]) =&gt; {
+            const input = $(id);
+            if (!input) return;
+            const value = String(rawValue || &#x27;&#x27;).trim().toUpperCase();
+            if (!input.value.trim() || input.value.trim() === input.dataset.daytrackAutofill || input.dataset.daytrackAutofill === undefined) {
+              input.value = value;
+              input.dataset.daytrackAutofill = value;
+            }
+          });
+        }
         window.addEventListener(&#x27;message&#x27;, (event) =&gt; {
           if (event.source !== window.parent || !event.data || event.data.type !== &#x27;daytrack-user-profile&#x27;) return;
           const nextProfile = event.data.profile || {};
           daytrackUserProfile = {
             displayName: String(nextProfile.displayName || &#x27;&#x27;).trim(),
-            position: String(nextProfile.position || &#x27;&#x27;).trim()
+            position: String(nextProfile.position || &#x27;&#x27;).trim(),
+            department: String(nextProfile.department || &#x27;&#x27;).trim()
           };
           applyDaytrackProfileToFirstRow();
+          applyDaytrackProfileToHalfSheet();
           if (typeof renderPre === &#x27;function&#x27;) renderPre();
+          if (typeof renderHalf === &#x27;function&#x27;) renderHalf();
         });
+
+        function requestPreApprovedEntriesForDates(dates) {
+          const validDates = [...new Set((Array.isArray(dates) ? dates : [])
+            .filter(value =&gt; typeof value === &#x27;string&#x27; &amp;&amp; /^\d{4}-\d{2}-\d{2}$/.test(value)))].slice(0, 40);
+          if (!validDates.length) return Promise.resolve({success: true, byDate: {}});
+          const requestId = `preapproved-lookup-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+          return new Promise(resolve =&gt; {
+            let finished = false;
+            const finish = result =&gt; {
+              if (finished) return;
+              finished = true;
+              window.removeEventListener(&#x27;message&#x27;, onReply);
+              window.clearTimeout(timeout);
+              resolve(result);
+            };
+            const onReply = event =&gt; {
+              if (event.source !== window.parent || !event.data || event.data.type !== &#x27;daytrack-preapproved-entries-result&#x27; || event.data.requestId !== requestId) return;
+              finish({success: !!event.data.success, byDate: event.data.byDate || {}, message: event.data.message || &#x27;&#x27;});
+            };
+            const timeout = window.setTimeout(() =&gt; finish({success: false, byDate: {}, message: &#x27;Daytrack did not respond while looking up saved Pre-Approved OT entries.&#x27;}), 15000);
+            window.addEventListener(&#x27;message&#x27;, onReply);
+            window.parent.postMessage({type: &#x27;daytrack-request-preapproved-entries&#x27;, requestId, dates: validDates}, &#x27;*&#x27;);
+          });
+        }
+
+        function applyPreApprovedEntriesToHalfSheet(byDate, datesToApply = null) {
+          let matchedRows = 0;
+          let changedRows = 0;
+          const dateScope = datesToApply ? new Set(datesToApply) : null;
+          document.querySelectorAll(&#x27;#halfRows .half-row&#x27;).forEach(row =&gt; {
+            const dateInput = row.querySelector(&#x27;[data-name=&quot;date&quot;]&#x27;);
+            const rowDate = dateInput &amp;&amp; dateInput.value;
+            if (!rowDate || (dateScope &amp;&amp; !dateScope.has(rowDate))) return;
+            const source = byDate &amp;&amp; byDate[rowDate];
+            const mappedValues = source ? {
+              work: source.activity || &#x27;&#x27;,
+              in: source.start || &#x27;&#x27;,
+              out: source.end || &#x27;&#x27;,
+              regular: source.hours == null ? &#x27;&#x27; : String(source.hours),
+              remarks: source.remarks || &#x27;&#x27;
+            } : null;
+            if (source) matchedRows++;
+            let rowChanged = false;
+            [&#x27;work&#x27;, &#x27;in&#x27;, &#x27;out&#x27;, &#x27;regular&#x27;, &#x27;remarks&#x27;].forEach(key =&gt; {
+              const input = row.querySelector(`[data-name=&quot;${key}&quot;]`);
+              if (!input) return;
+              const previousAutoFill = input.dataset.preapprovedAutofill;
+              const stillAutoFilled = previousAutoFill !== undefined &amp;&amp; input.value === previousAutoFill;
+              if (!source) {
+                // Clear only stale values inserted automatically by the previous date lookup.
+                if (stillAutoFilled) {
+                  input.value = &#x27;&#x27;;
+                  delete input.dataset.preapprovedAutofill;
+                  rowChanged = true;
+                }
+                return;
+              }
+              const nextValue = String(mappedValues[key] == null ? &#x27;&#x27; : mappedValues[key]).trim();
+              if (!input.value.trim() || stillAutoFilled) {
+                if (input.value !== nextValue) rowChanged = true;
+                input.value = nextValue;
+                input.dataset.preapprovedAutofill = nextValue;
+              }
+            });
+            if (source &amp;&amp; rowChanged) changedRows++;
+          });
+          if (changedRows || dateScope) renderHalf();
+          return matchedRows;
+        }
+
         const escapeHTML = (value) =&gt;
           String(value ?? &quot;&quot;).replace(
             /[&amp;&lt;&gt;&quot;&#x27;]/g,
@@ -4330,7 +5494,17 @@
           if (entryCount &lt;= 1) container.scrollTop = 0;
         }
 
-        function addHalfRow() {
+        function setHalfDailyEntriesExpanded(expanded) {
+          const panel = $(&quot;halfDailyEntriesPanel&quot;);
+          const toggle = $(&quot;toggleHalfDailyEntries&quot;);
+          if (!panel || !toggle) return;
+          panel.hidden = !expanded;
+          toggle.setAttribute(&quot;aria-expanded&quot;, String(!!expanded));
+          const label = $(&quot;halfDailyEntriesToggleLabel&quot;);
+          if (label) label.textContent = expanded ? &quot;Hide entries ▲&quot; : &quot;Show entries ▼&quot;;
+        }
+
+        function addHalfRow(dateValue = &quot;&quot;, existingValues = null, shouldRender = true) {
           const row = document.createElement(&quot;div&quot;);
           row.className = &quot;row-card half-row&quot;;
           row.innerHTML = `
@@ -4347,10 +5521,21 @@
         ${field(&quot;WORK / PROJECT ASSIGNMENT&quot;, &quot;work&quot;, &quot;text&quot;, { wide: true })}
         ${field(&quot;REMARKS&quot;, &quot;remarks&quot;, &quot;text&quot;, { wide: true })}
       &lt;/div&gt;`;
+          if (dateValue) row.querySelector(&#x27;[data-name=&quot;date&quot;]&#x27;).value = dateValue;
+          if (existingValues) {
+            Object.entries(existingValues).forEach(([key, value]) =&gt; {
+              const input = row.querySelector(`[data-name=&quot;${key}&quot;]`);
+              if (input) input.value = value;
+            });
+            if (dateValue) row.querySelector(&#x27;[data-name=&quot;date&quot;]&#x27;).value = dateValue;
+          }
           $(&quot;halfRows&quot;).appendChild(row);
-          updateHalfNumbers();
-          updateHalfScrollState();
-          renderHalf();
+          if (shouldRender) {
+            updateHalfNumbers();
+            updateHalfScrollState();
+            renderHalf();
+          }
+          return row;
         }
         function updateHalfNumbers() {
           [...document.querySelectorAll(&quot;.half-row&quot;)].forEach(
@@ -4358,6 +5543,98 @@
               (row.querySelector(&quot;.row-number&quot;).textContent =
                 `OT DATE ENTRY ${i + 1}`),
           );
+        }
+        function halfDateToISO(date) {
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, &quot;0&quot;);
+          const day = String(date.getDate()).padStart(2, &quot;0&quot;);
+          return `${year}-${month}-${day}`;
+        }
+        async function generateHalfDateEntries() {
+          const fromValue = $(&quot;halfFromDate&quot;).value;
+          const toValue = $(&quot;halfToDate&quot;).value;
+          const status = $(&quot;halfRangeStatus&quot;);
+          const generateButton = $(&quot;generateHalfDates&quot;);
+          if (!fromValue || !toValue) {
+            status.textContent = &quot;Please select both a From date and a To date.&quot;;
+            return;
+          }
+          if (toValue &lt; fromValue) {
+            status.textContent = &quot;The To date cannot be earlier than the From date.&quot;;
+            return;
+          }
+          const fromParts = fromValue.split(&quot;-&quot;).map(Number);
+          const toParts = toValue.split(&quot;-&quot;).map(Number);
+          const startDate = new Date(fromParts[0], fromParts[1] - 1, fromParts[2]);
+          const dayCount = Math.round((Date.UTC(toParts[0], toParts[1] - 1, toParts[2]) - Date.UTC(fromParts[0], fromParts[1] - 1, fromParts[2])) / 86400000) + 1;
+          if (!Number.isFinite(dayCount) || dayCount &lt; 1 || dayCount &gt; 40) {
+            status.textContent = &quot;Please choose a date range of 1 to 40 days.&quot;;
+            return;
+          }
+
+          const requestedDates = [];
+          for (let offset = 0; offset &lt; dayCount; offset++) {
+            const date = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + offset);
+            requestedDates.push(halfDateToISO(date));
+          }
+
+          // Do not create rows for every calendar day. First retrieve this employee&#x27;s
+          // saved Pre-Approved OT entries, then keep only dates with a matching form.
+          if (generateButton) generateButton.disabled = true;
+          status.textContent = &quot;Checking saved Pre-Approved OT forms for this employee and date range...&quot;;
+          let lookup;
+          try {
+            lookup = await requestPreApprovedEntriesForDates(requestedDates);
+          } catch (error) {
+            console.warn(&quot;Could not look up saved Pre-Approved OT entries:&quot;, error);
+            status.textContent = &quot;Could not check saved Pre-Approved OT forms. No rows were changed. Please try again.&quot;;
+            if (generateButton) generateButton.disabled = false;
+            return;
+          }
+          if (!lookup || !lookup.success) {
+            status.textContent = `Could not load saved Pre-Approved OT forms: ${(lookup &amp;&amp; lookup.message) || &quot;Unknown lookup error.&quot;} No rows were changed.`;
+            if (generateButton) generateButton.disabled = false;
+            return;
+          }
+
+          const byDate = lookup.byDate || {};
+          const matchedDates = requestedDates.filter(date =&gt; Object.prototype.hasOwnProperty.call(byDate, date) &amp;&amp; byDate[date]);
+          const matchedDateSet = new Set(matchedDates);
+          const existingRows = [...document.querySelectorAll(&quot;#halfRows .half-row&quot;)];
+          const savedByDate = new Map();
+          let hasDataOnExcludedDates = false;
+          existingRows.forEach((row) =&gt; {
+            const values = {};
+            row.querySelectorAll(&quot;[data-name]&quot;).forEach((input) =&gt; {
+              values[input.dataset.name] = input.value;
+            });
+            const rowDate = values.date || &quot;&quot;;
+            const hasOtherData = Object.entries(values).some(([key, value]) =&gt; key !== &quot;date&quot; &amp;&amp; String(value || &quot;&quot;).trim() !== &quot;&quot;);
+            if (rowDate &amp;&amp; matchedDateSet.has(rowDate)) savedByDate.set(rowDate, values);
+            else if (hasOtherData) hasDataOnExcludedDates = true;
+          });
+          if (hasDataOnExcludedDates &amp;&amp; !window.confirm(&quot;The new results include only dates with saved Pre-Approved OT forms. Any manually entered details on dates without a matching Pre-Approved OT form will be removed. Continue?&quot;)) {
+            status.textContent = &quot;Generation cancelled. Your existing Half-Sheet entries were not changed.&quot;;
+            if (generateButton) generateButton.disabled = false;
+            return;
+          }
+
+          $(&quot;halfRows&quot;).innerHTML = &quot;&quot;;
+          matchedDates.forEach((date) =&gt; addHalfRow(date, savedByDate.get(date) || null, false));
+          $(&quot;halfPeriod&quot;).value = `${formatDate(fromValue)} - ${formatDate(toValue)}`;
+          updateHalfNumbers();
+          updateHalfScrollState();
+          renderHalf();
+
+          if (!matchedDates.length) {
+            setHalfDailyEntriesExpanded(false);
+            status.textContent = &quot;No saved Pre-Approved OT forms were found for this employee within the selected date range. No date entries were generated.&quot;;
+          } else {
+            const filledRows = applyPreApprovedEntriesToHalfSheet(byDate, matchedDates);
+            setHalfDailyEntriesExpanded(true);
+            status.textContent = `${matchedDates.length} date entr${matchedDates.length === 1 ? &quot;y&quot; : &quot;ies&quot;} generated. Only dates with saved Pre-Approved OT forms are shown. ${filledRows} entr${filledRows === 1 ? &quot;y was&quot; : &quot;ies were&quot;} matched to this employee.`;
+          }
+          if (generateButton) generateButton.disabled = false;
         }
         function halfEntries() {
           return [...document.querySelectorAll(&quot;.half-row&quot;)].map((row) =&gt; {
@@ -4902,6 +6179,19 @@
                 formDates: metadata.formDates,
                 employeeLabel: metadata.employeeLabel,
                 dateSource: metadata.dateSource,
+                formData: type === &quot;preapproved&quot; ? {
+                  requestDate: $(&quot;preDate&quot;).value,
+                  entries: preEntries().slice(0, 80).map(entry =&gt; ({
+                    name: entry.name,
+                    position: entry.position,
+                    client: entry.client,
+                    activity: entry.activity,
+                    start: entry.start,
+                    end: entry.end,
+                    hours: entry.hours,
+                    remarks: entry.remarks
+                  }))
+                } : null,
                 imageData
               }
             }, &quot;*&quot;);
@@ -4957,7 +6247,7 @@
             return true;
           } catch (error) {
             if (objectUrl) URL.revokeObjectURL(objectUrl);
-            console.warn(&quot;The form was archived, but its PNG download could not be started.&quot;, error);
+            console.warn(&quot;The PNG download could not be started.&quot;, error);
             return false;
           }
         }
@@ -4984,15 +6274,12 @@
               requestAnimationFrame(() =&gt; requestAnimationFrame(resolve)),
             );
             const png = await previewToPng(stage);
-            // First persist/replace the traceability snapshot in this user&#x27;s Daytrack archive.
-            await saveSnapshotInDaytrack(type, png);
-            // The Screenshot action also downloads a PNG copy to the user&#x27;s device.
+            // Screenshot is a local PNG download only. It must not create or update an Attendance Calendar backup.
             const downloaded = downloadCapturedFormPNG(png, type, filePrefix);
+            if (!downloaded) throw new Error(&quot;Your browser could not start the screenshot download.&quot;);
             showCaptureFlash(preview);
             status.dataset.state = &quot;success&quot;;
-            status.textContent = downloaded
-              ? &quot;Saved to Calendar · PNG download started&quot;
-              : &quot;Saved to Attendance Calendar&quot;;
+            status.textContent = &quot;Screenshot download started. This copy was not saved to the Attendance Calendar.&quot;;
           } catch (error) {
             console.error(&quot;Screenshot capture failed:&quot;, error);
             status.dataset.state = &quot;error&quot;;
@@ -5119,8 +6406,112 @@
 
         $(&quot;addPreRow&quot;).addEventListener(&quot;click&quot;, addPreRow);
         $(&quot;addHalfRow&quot;).addEventListener(&quot;click&quot;, addHalfRow);
+        $(&quot;toggleHalfDailyEntries&quot;).addEventListener(&quot;click&quot;, () =&gt; {
+          const panel = $(&quot;halfDailyEntriesPanel&quot;);
+          setHalfDailyEntriesExpanded(!!panel &amp;&amp; panel.hidden);
+        });
+        setHalfDailyEntriesExpanded(false);
+        $(&quot;generateHalfDates&quot;).addEventListener(&quot;click&quot;, generateHalfDateEntries);
         $(&quot;printPre&quot;).addEventListener(&quot;click&quot;, () =&gt; printForm(&quot;preapproved&quot;));
         $(&quot;printHalf&quot;).addEventListener(&quot;click&quot;, () =&gt; printForm(&quot;halfsheet&quot;));
+
+        const preExportToggle = $(&quot;preExportToggle&quot;);
+        const preExportMenu = $(&quot;preExportMenu&quot;);
+        const preExportMenuWrap = $(&quot;preExportMenuWrap&quot;);
+        const closePreExportMenu = (returnFocus = false) =&gt; {
+          if (!preExportMenu || !preExportToggle) return;
+          preExportMenu.hidden = true;
+          preExportToggle.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+          if (returnFocus) preExportToggle.focus();
+        };
+        const runPreExportAction = async (action) =&gt; {
+          closePreExportMenu();
+          preExportToggle.disabled = true;
+          try {
+            if (action === &quot;print&quot;) {
+              await printForm(&quot;preapproved&quot;);
+            } else if (action === &quot;screenshot&quot;) {
+              await capturePreview(
+                &quot;preapproved&quot;,
+                &quot;capturePre&quot;,
+                &quot;capturePreStatus&quot;,
+                &quot;Pre-Approved-OT-Form&quot;,
+              );
+            }
+          } finally {
+            preExportToggle.disabled = false;
+          }
+        };
+        preExportToggle.addEventListener(&quot;click&quot;, () =&gt; {
+          const opening = preExportMenu.hidden;
+          preExportMenu.hidden = !opening;
+          preExportToggle.setAttribute(&quot;aria-expanded&quot;, opening ? &quot;true&quot; : &quot;false&quot;);
+          if (opening) {
+            const firstItem = preExportMenu.querySelector(&quot;[data-pre-export-action]&quot;);
+            if (firstItem) firstItem.focus();
+          }
+        });
+        preExportMenu.querySelectorAll(&quot;[data-pre-export-action]&quot;).forEach((item) =&gt; {
+          item.addEventListener(&quot;click&quot;, () =&gt; runPreExportAction(item.dataset.preExportAction));
+        });
+        document.addEventListener(&quot;click&quot;, (event) =&gt; {
+          if (preExportMenu &amp;&amp; !preExportMenuWrap.contains(event.target)) closePreExportMenu();
+        });
+        document.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+          if (event.key === &quot;Escape&quot; &amp;&amp; preExportMenu &amp;&amp; !preExportMenu.hidden) {
+            event.preventDefault();
+            closePreExportMenu(true);
+          }
+        });
+
+        const halfExportToggle = $(&quot;halfExportToggle&quot;);
+        const halfExportMenu = $(&quot;halfExportMenu&quot;);
+        const halfExportMenuWrap = $(&quot;halfExportMenuWrap&quot;);
+        const closeHalfExportMenu = (returnFocus = false) =&gt; {
+          if (!halfExportMenu || !halfExportToggle) return;
+          halfExportMenu.hidden = true;
+          halfExportToggle.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+          if (returnFocus) halfExportToggle.focus();
+        };
+        const runHalfExportAction = async (action) =&gt; {
+          closeHalfExportMenu();
+          halfExportToggle.disabled = true;
+          try {
+            if (action === &quot;print&quot;) {
+              await printForm(&quot;halfsheet&quot;);
+            } else if (action === &quot;screenshot&quot;) {
+              await capturePreview(
+                &quot;halfsheet&quot;,
+                &quot;captureHalf&quot;,
+                &quot;captureHalfStatus&quot;,
+                &quot;Half-Sheet-OT-Form&quot;,
+              );
+            }
+          } finally {
+            halfExportToggle.disabled = false;
+          }
+        };
+        halfExportToggle.addEventListener(&quot;click&quot;, () =&gt; {
+          const opening = halfExportMenu.hidden;
+          halfExportMenu.hidden = !opening;
+          halfExportToggle.setAttribute(&quot;aria-expanded&quot;, opening ? &quot;true&quot; : &quot;false&quot;);
+          if (opening) {
+            const firstItem = halfExportMenu.querySelector(&quot;[data-half-export-action]&quot;);
+            if (firstItem) firstItem.focus();
+          }
+        });
+        halfExportMenu.querySelectorAll(&quot;[data-half-export-action]&quot;).forEach((item) =&gt; {
+          item.addEventListener(&quot;click&quot;, () =&gt; runHalfExportAction(item.dataset.halfExportAction));
+        });
+        document.addEventListener(&quot;click&quot;, (event) =&gt; {
+          if (halfExportMenu &amp;&amp; !halfExportMenuWrap.contains(event.target)) closeHalfExportMenu();
+        });
+        document.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+          if (event.key === &quot;Escape&quot; &amp;&amp; halfExportMenu &amp;&amp; !halfExportMenu.hidden) {
+            event.preventDefault();
+            closeHalfExportMenu(true);
+          }
+        });
         $(&quot;capturePre&quot;).addEventListener(&quot;click&quot;, () =&gt;
           capturePreview(
             &quot;preapproved&quot;,
@@ -5152,7 +6543,12 @@
             &quot;halfDepartment&quot;,
             &quot;halfSchedule&quot;,
           ].forEach((id) =&gt; ($(id).value = &quot;&quot;));
+          applyDaytrackProfileToHalfSheet();
           $(&quot;halfRows&quot;).innerHTML = &quot;&quot;;
+          $(&quot;halfFromDate&quot;).value = &quot;&quot;;
+          $(&quot;halfToDate&quot;).value = &quot;&quot;;
+          $(&quot;halfRangeStatus&quot;).textContent = &quot;Choose a starting date and ending date. Daytrack will generate entries only for dates with a saved Pre-Approved OT form for this employee.&quot;;
+          setHalfDailyEntriesExpanded(false);
           addHalfRow();
           renderHalf();
         });
@@ -5244,8 +6640,35 @@
         }
         document.addEventListener(&quot;input&quot;, handleFormEdit);
         document.addEventListener(&quot;change&quot;, handleFormEdit);
+        $(&quot;halfRows&quot;).addEventListener(&quot;change&quot;, event =&gt; {
+          if (!event.target.matches(&#x27;[data-name=&quot;date&quot;]&#x27;) || !event.target.value) return;
+          const changedDate = event.target.value;
+          const status = $(&quot;halfRangeStatus&quot;);
+          status.textContent = `Checking saved Pre-Approved OT details for ${formatDate(changedDate)} and the signed-in employee...`;
+          requestPreApprovedEntriesForDates([changedDate]).then(result =&gt; {
+            if (!result.success) {
+              status.textContent = `Could not load Pre-Approved OT details: ${result.message}`;
+              return;
+            }
+            const filledRows = applyPreApprovedEntriesToHalfSheet(result.byDate, [changedDate]);
+            status.textContent = filledRows
+              ? `Loaded the matching Pre-Approved OT details for ${formatDate(changedDate)} and this employee. Review the entry before saving.`
+              : `No saved Pre-Approved OT entry was found for ${formatDate(changedDate)} and this employee. You can enter the details manually.`;
+          }).catch(error =&gt; {
+            console.warn(&#x27;Could not look up Pre-Approved OT details for the selected date:&#x27;, error);
+            status.textContent = &#x27;Could not load Pre-Approved OT details. You can still enter them manually.&#x27;;
+          });
+        });
         addPreRow();
         addHalfRow();
+        // Notify the parent only after the first form rows and profile listener exist.
+        // This handshake prevents the signed-in employee profile from being missed
+        // when the iframe loads before authentication completes.
+        try {
+          window.parent.postMessage({ type: &quot;daytrack-ot-form-ready&quot; }, &quot;*&quot;);
+        } catch (error) {
+          console.warn(&quot;Could not notify Daytrack that the OT form is ready.&quot;, error);
+        }
       })();
     &lt;/script&gt;
 &lt;script&gt;
@@ -5290,7 +6713,7 @@
   requestAnimationFrame(() =&gt; requestAnimationFrame(scheduleFit));
 })();
 &lt;/script&gt;
-&lt;/body&gt;&lt;/html&gt;" title="Pre-Approved and Half-Sheet OT Form Generator"></iframe>
+&lt;/body&gt;&lt;/html&gt;&quot; title=&quot;Pre-Approved and Half-Sheet OT Form Generator"></iframe>
 </div>
 </section>
 </main>
@@ -5336,7 +6759,8 @@
       <div class="profile-feedback" id="profileSettingsFeedback" role="status" aria-live="polite"></div>
       <div class="form-grid">
         <div class="form-field full"><label for="profileDisplayName">Full name</label><input autocomplete="name" class="control" id="profileDisplayName" maxlength="70" required type="text" placeholder="Your full name"/></div>
-        <div class="form-field full"><label for="profilePosition">Position / Job title</label><input autocomplete="organization-title" class="control" id="profilePosition" maxlength="80" required type="text" placeholder="e.g. Operations Associate"/><div class="hint">Used to automatically fill Employee Entry 1 in the Pre-Approved OT Form Generator.</div></div>
+        <div class="form-field full"><label for="profilePosition">Position / Job Title</label><input autocomplete="organization-title" class="control" id="profilePosition" maxlength="80" required type="text" placeholder="e.g. Operations Associate"/><div class="hint">Saved to your Daytrack profile and automatically fills the Name and Position in Employee Entry 1 of the Pre-Approved OT Form Generator. Additional entries remain blank.</div></div>
+        <div class="form-field full"><label for="profileDepartment">Department</label><input autocomplete="organization" class="control" id="profileDepartment" maxlength="100" required type="text" placeholder="e.g. Operations / Warehouse / Logistics"/><div class="hint">Enter the department you belong to. This information is saved to your Daytrack profile.</div></div>
         <div class="form-field"><label for="profileUsername">Username</label><input autocomplete="username" class="control" id="profileUsername" maxlength="24" minlength="3" pattern="[A-Za-z0-9_.\-]{3,24}" required type="text"/><div class="hint">3–24 letters, numbers, dots, underscores, or hyphens.</div></div>
         <div class="form-field"><label for="profileEmail">Email address</label><input autocomplete="email" class="control" id="profileEmail" maxlength="120" type="email" required placeholder="name@example.com"/><div class="hint">Changing your email requires confirmation from the new address.</div></div>
         <div class="profile-section-title">CHANGE PASSWORD <span style="font-weight:600;letter-spacing:0;text-transform:none">· optional</span></div>
@@ -5344,7 +6768,7 @@
         <div class="form-field"><label for="profileConfirmPassword">Confirm new password</label><input autocomplete="new-password" class="control" id="profileConfirmPassword" minlength="6" type="password" placeholder="Re-enter new password"/></div>
       </div>
     </div>
-    <div class="modal-actions"><span class="hint">Changes are saved to this browser.</span><div class="modal-actions-right"><button class="btn btn-light" data-close="profileSettingsModal" type="button">Cancel</button><button class="btn btn-primary" id="saveProfileSettings" type="submit">Save changes</button></div></div>
+    <div class="modal-actions"><span class="hint">Changes are saved to your Daytrack profile.</span><div class="modal-actions-right"><button class="btn btn-light" data-close="profileSettingsModal" type="button">Cancel</button><button class="btn btn-primary" id="saveProfileSettings" type="submit">Save changes</button></div></div>
   </form>
 </div>
 
@@ -5559,12 +6983,15 @@
   }
 
   function getOTFormSnapshotArchiveKey(snapshot) {
-    // Keep one snapshot per signed-in account, OT form type, and complete set of OT dates.
-    // Different date sets remain separate archive records for historical backtracking.
+    // Pre-Approved forms are archived by their OT request-date set.
+    // Half-Sheet forms are archived only by the day the snapshot was saved.
     const formType = snapshot && snapshot.formType === 'halfsheet' ? 'halfsheet' : 'preapproved';
     const formDates = Array.isArray(snapshot && snapshot.formDates) ? snapshot.formDates : [];
     const calendarDates = Array.isArray(snapshot && snapshot.calendarDates) ? snapshot.calendarDates : [];
-    const dates = [...new Set((formDates.length ? formDates : calendarDates)
+    const archiveDateSource = formType === 'halfsheet'
+      ? calendarDates
+      : (formDates.length ? formDates : calendarDates);
+    const dates = [...new Set(archiveDateSource
       .filter(value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort();
     return `${formType}:${dates.join(',') || 'undated'}`;
   }
@@ -5597,26 +7024,132 @@
       .eq('user_id', activeAccount.id)
       .order('saved_at', {ascending:false});
     if (error) throw error;
-    otFormSnapshotCache = await Promise.all((data || []).map(async row => ({
-      id: row.id,
-      formType: row.form_type,
-      archiveKey: row.archive_key || '',
-      title: row.title,
-      employeeLabel: row.employee_label || '',
-      formDates: row.form_dates || [],
-      calendarDates: row.calendar_dates || [],
-      dateSource: row.date_source,
-      savedAt: row.saved_at,
-      savedBy: activeAccount.username,
-      imageMime: row.image_mime || 'image/jpeg',
-      imagePath: row.image_path,
-      imageData: await createPrivateImageUrl(row.image_path)
-    })));
+    const loadedSnapshots = await Promise.all((data || []).map(async row => {
+      const isHalfSheet = row.form_type === 'halfsheet';
+      // Older Half-Sheet backups stored OT work dates as calendar dates.
+      // Show all Half-Sheet backups on their actual save day instead.
+      const savedCalendarDate = localDateValue(new Date(row.saved_at || Date.now()));
+      const calendarDates = isHalfSheet ? [savedCalendarDate] : (row.calendar_dates || []);
+      return {
+        id: row.id,
+        formType: row.form_type,
+        archiveKey: isHalfSheet ? `halfsheet:${savedCalendarDate}` : (row.archive_key || ''),
+        title: row.title,
+        employeeLabel: row.employee_label || '',
+        formDates: row.form_dates || [],
+        calendarDates,
+        dateSource: isHalfSheet ? 'saved' : row.date_source,
+        savedAt: row.saved_at,
+        savedBy: activeAccount.username,
+        imageMime: row.image_mime || 'image/jpeg',
+        imagePath: row.image_path,
+        imageData: await createPrivateImageUrl(row.image_path)
+      };
+    }));
+    otFormSnapshotCache = deduplicateOTFormSnapshots(loadedSnapshots);
   }
 
   function sendOTSnapshotResult(frame, requestId, success, message) {
     try { frame.contentWindow.postMessage({type:'daytrack-ot-snapshot-result', requestId, success, message}, '*'); }
     catch (error) { console.warn('Could not return OT snapshot status to the form workspace.', error); }
+  }
+
+  function sanitizePreApprovedFormData(source, formDates, account) {
+    if (!source || typeof source !== 'object') return null;
+    const requestDate = typeof source.requestDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(source.requestDate)
+      ? source.requestDate
+      : (formDates.length === 1 ? formDates[0] : '');
+    if (!requestDate || !formDates.includes(requestDate)) return null;
+    const textValue = (value, max = 500) => String(value == null ? '' : value).trim().slice(0, max);
+    const timeValue = value => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(value || '')) ? String(value) : '';
+    const accountId = String(account && account.id || '');
+    const accountNames = new Set([
+      normalizeOTEmployeeName(account && account.displayName),
+      normalizeOTEmployeeName(account && account.username)
+    ].filter(Boolean));
+    const entries = (Array.isArray(source.entries) ? source.entries : []).slice(0, 80).map(entry => {
+      const name = textValue(entry && entry.name, 180);
+      const belongsToAccount = !!accountId && accountNames.has(normalizeOTEmployeeName(name));
+      return {
+        name,
+        position: textValue(entry && entry.position, 100),
+        client: textValue(entry && entry.client, 80),
+        activity: textValue(entry && entry.activity, 500),
+        start: timeValue(entry && entry.start),
+        end: timeValue(entry && entry.end),
+        hours: entry && entry.hours !== '' && entry.hours != null && Number.isFinite(Number(entry.hours)) ? String(Math.max(0, Number(entry.hours))) : '',
+        remarks: textValue(entry && entry.remarks, 500),
+        accountUserId: belongsToAccount ? accountId : ''
+      };
+    });
+    return {requestDate, ownerUserId: accountId, entries};
+  }
+
+  function normalizeOTEmployeeName(value) {
+    return String(value || '').normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleUpperCase();
+  }
+
+  async function handlePreApprovedEntriesRequest(event) {
+    const frame = $('otFormsFrame');
+    if (!frame || event.source !== frame.contentWindow || !event.data || event.data.type !== 'daytrack-request-preapproved-entries') return;
+    const requestId = String(event.data.requestId || '');
+    const dates = [...new Set((Array.isArray(event.data.dates) ? event.data.dates : [])
+      .filter(value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)))].slice(0, 40);
+    const reply = (success, byDate, message) => {
+      try { frame.contentWindow.postMessage({type:'daytrack-preapproved-entries-result', requestId, success, byDate:byDate || {}, message:message || ''}, '*'); }
+      catch (error) { console.warn('Could not return Pre-Approved OT data to the Half-Sheet maker.', error); }
+    };
+    if (!activeAccount || activeAccount.role !== 'user') {
+      reply(false, {}, 'Sign in with an approved employee account first.');
+      return;
+    }
+    if (!dates.length) { reply(true, {}); return; }
+    try {
+      const {data, error} = await supabaseClient
+        .from('ot_form_snapshots')
+        .select('form_dates, form_data, saved_at')
+        .eq('user_id', activeAccount.id)
+        .eq('form_type', 'preapproved')
+        .overlaps('form_dates', dates)
+        .order('saved_at', {ascending:false})
+        .limit(120);
+      if (error) throw error;
+      const wantedDates = new Set(dates);
+      const currentEmployeeNames = new Set([
+        normalizeOTEmployeeName(activeAccount.displayName),
+        normalizeOTEmployeeName(activeAccount.username)
+      ].filter(Boolean));
+      const currentUserId = String(activeAccount.id || '');
+      const byDate = {};
+      for (const saved of data || []) {
+        const formData = saved.form_data;
+        if (!formData || typeof formData !== 'object') continue;
+        // The database query is scoped to this signed-in account and requested dates.
+        // Prefer a stable account marker saved on the matching employee row; older
+        // structured snapshots can still match using the account's current profile name.
+        if (formData.ownerUserId && String(formData.ownerUserId) !== currentUserId) continue;
+        const requestDate = String(formData.requestDate || (Array.isArray(saved.form_dates) && saved.form_dates.length === 1 ? saved.form_dates[0] : ''));
+        if (!wantedDates.has(requestDate) || byDate[requestDate]) continue;
+        const entries = Array.isArray(formData.entries) ? formData.entries : [];
+        const matchingEntry = entries.find(entry => String(entry && entry.accountUserId || '') === currentUserId)
+          || entries.find(entry => currentEmployeeNames.has(normalizeOTEmployeeName(entry && entry.name)));
+        if (!matchingEntry) continue;
+      byDate[requestDate] = {
+          activity: String(matchingEntry.activity || ''),
+          start: String(matchingEntry.start || ''),
+          end: String(matchingEntry.end || ''),
+          hours: matchingEntry.hours == null ? '' : String(matchingEntry.hours),
+          remarks: String(matchingEntry.remarks || '')
+        };
+      }
+      reply(true, byDate);
+    } catch (error) {
+      console.error('Could not load saved Pre-Approved OT details for the Half-Sheet form:', error);
+      const message = error && error.code === '42703'
+        ? 'Run the Daytrack OT form data migration in Supabase, then save the Pre-Approved OT form again.'
+        : (error && error.message) || 'Saved Pre-Approved OT details could not be loaded.';
+      reply(false, {}, message);
+    }
   }
 
   async function handleOTFormSnapshotMessage(event) {
@@ -5640,22 +7173,51 @@
     }
     const formDates = [...new Set((Array.isArray(payload.formDates) ? payload.formDates : []).filter(value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort().slice(0, 40);
     const savedAt = new Date().toISOString();
-    const calendarDates = formDates.length ? formDates : [localDateValue()];
-    const archiveDates = [...new Set((formDates.length ? formDates : calendarDates)
+    const savedCalendarDate = localDateValue(new Date(savedAt));
+    // The Half-Sheet itself can cover several OT dates, but its Attendance
+    // Calendar snapshot belongs only to the date on which it was saved.
+    const calendarDates = formType === 'halfsheet'
+      ? [savedCalendarDate]
+      : (formDates.length ? formDates : [savedCalendarDate]);
+    const archiveDateSource = formType === 'halfsheet'
+      ? calendarDates
+      : (formDates.length ? formDates : calendarDates);
+    const archiveDates = [...new Set(archiveDateSource
       .filter(value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)))].sort();
     const archiveKey = `${formType}:${archiveDates.join(',') || 'undated'}`;
     const title = formType === 'preapproved' ? 'Pre-Approved OT Form' : 'Half-Sheet OT Form';
     let uploadedPath = null;
     try {
-      // Find only the existing snapshot for this exact form type + date set.
-      // Other dates remain untouched in the employee's historical archive.
-      const {data: previousSnapshot, error: previousError} = await supabaseClient
-        .from('ot_form_snapshots')
-        .select('id, image_path, archive_key')
-        .eq('user_id', activeAccount.id)
-        .eq('archive_key', archiveKey)
-        .maybeSingle();
-      if (previousError) throw previousError;
+      // Pre-Approved snapshots are keyed by the OT request-date set.
+      // Half-Sheet snapshots are keyed by the local day they are saved, and
+      // also reuse a legacy snapshot saved on that day when one exists.
+      let previousSnapshot = null;
+      if (formType === 'halfsheet') {
+        const dayStart = new Date(`${savedCalendarDate}T00:00:00`);
+        const nextDayStart = new Date(dayStart);
+        nextDayStart.setDate(nextDayStart.getDate() + 1);
+        const {data, error} = await supabaseClient
+          .from('ot_form_snapshots')
+          .select('id, image_path, archive_key')
+          .eq('user_id', activeAccount.id)
+          .eq('form_type', 'halfsheet')
+          .gte('saved_at', dayStart.toISOString())
+          .lt('saved_at', nextDayStart.toISOString())
+          .order('saved_at', {ascending:false})
+          .limit(20);
+        if (error) throw error;
+        const sameDaySnapshots = data || [];
+        previousSnapshot = sameDaySnapshots.find(item => item.archive_key === archiveKey) || sameDaySnapshots[0] || null;
+      } else {
+        const {data, error} = await supabaseClient
+          .from('ot_form_snapshots')
+          .select('id, image_path, archive_key')
+          .eq('user_id', activeAccount.id)
+          .eq('archive_key', archiveKey)
+          .maybeSingle();
+        if (error) throw error;
+        previousSnapshot = data;
+      }
 
       const uploaded = await uploadDataUrlToStorage(imageData, 'ot-forms', formType);
       uploadedPath = uploaded.path;
@@ -5668,18 +7230,18 @@
         employee_label: String(payload.employeeLabel || '').slice(0, 180),
         form_dates: formDates,
         calendar_dates: calendarDates,
-        date_source: formDates.length ? 'form' : 'saved',
+        date_source: formType === 'preapproved' && formDates.length ? 'form' : 'saved',
+        ...(formType === 'preapproved' ? {form_data: sanitizePreApprovedFormData(payload.formData, formDates, activeAccount)} : {}),
         image_path: uploaded.path,
         image_mime: uploaded.mime,
         saved_at: savedAt
       };
       // The database unique key (user_id, archive_key) makes the same date set
       // replaceable while preserving snapshots saved for other dates.
-      const {data, error} = await supabaseClient
-        .from('ot_form_snapshots')
-        .upsert(row, {onConflict: 'user_id,archive_key'})
-        .select('*')
-        .single();
+      const saveQuery = previousSnapshot && previousSnapshot.id
+        ? supabaseClient.from('ot_form_snapshots').update(row).eq('id', previousSnapshot.id)
+        : supabaseClient.from('ot_form_snapshots').upsert(row, {onConflict: 'user_id,archive_key'});
+      const {data, error} = await saveQuery.select('*').single();
       if (error) throw error;
 
       // The replacement is now safely stored; remove the superseded image.
@@ -5788,6 +7350,7 @@
       username: profile.username,
       displayName: profile.display_name || profile.username,
       position: profile.position || '',
+      department: profile.department || '',
       email: profile.email || '',
       role: profile.role === 'superuser' ? 'superuser' : 'user',
       status: profile.approval_status,
@@ -5800,7 +7363,7 @@
   async function fetchProfileForUser(userId) {
     const {data, error} = await supabaseClient
       .from('profiles')
-      .select('id, username, display_name, position, email, role, approval_status, created_at, last_login_at, last_active_at')
+      .select('id, username, display_name, position, department, email, role, approval_status, created_at, last_login_at, last_active_at')
       .eq('id', userId)
       .maybeSingle();
     if (error) throw error;
@@ -5924,7 +7487,7 @@
     if (!activeAccount || activeAccount.role !== 'superuser') return;
     const {data, error} = await supabaseClient
       .from('profiles')
-      .select('id, username, display_name, email, role, approval_status, created_at, last_login_at, last_active_at')
+      .select('id, username, display_name, department, email, role, approval_status, created_at, last_login_at, last_active_at')
       .eq('role', 'employee')
       .order('created_at', {ascending:false});
     if (error) {
@@ -5994,7 +7557,8 @@
         type: 'daytrack-user-profile',
         profile: {
           displayName: activeAccount.displayName || '',
-          position: activeAccount.position || ''
+          position: activeAccount.position || '',
+          department: activeAccount.department || ''
         }
       }, '*');
     } catch (error) {
@@ -6019,6 +7583,7 @@
     clearProfileFeedback();
     $('profileDisplayName').value = activeAccount.displayName || '';
     $('profilePosition').value = activeAccount.position || '';
+    $('profileDepartment').value = activeAccount.department || '';
     $('profileUsername').value = activeAccount.username || '';
     $('profileEmail').value = activeAccount.email || '';
     $('profileNewPassword').value = '';
@@ -6031,12 +7596,14 @@
     if (!activeAccount || activeAccount.role !== 'user') return;
     const displayName = $('profileDisplayName').value.trim();
     const position = $('profilePosition').value.trim();
+    const department = $('profileDepartment').value.trim();
     const username = $('profileUsername').value.trim().toLowerCase();
     const email = $('profileEmail').value.trim().toLowerCase();
     const newPassword = $('profileNewPassword').value;
     const confirmPassword = $('profileConfirmPassword').value;
     if (!displayName) { showProfileFeedback('Please enter your full name.'); $('profileDisplayName').focus(); return; }
     if (!position) { showProfileFeedback('Please enter your position or job title.'); $('profilePosition').focus(); return; }
+    if (!department) { showProfileFeedback('Please enter your department.'); $('profileDepartment').focus(); return; }
     if (!/^[a-z0-9_.-]{3,24}$/i.test(username)) { showProfileFeedback('Username must be 3–24 characters using letters, numbers, dots, underscores, or hyphens.'); $('profileUsername').focus(); return; }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showProfileFeedback('Please enter a valid email address.'); $('profileEmail').focus(); return; }
     if (newPassword || confirmPassword) {
@@ -6045,9 +7612,9 @@
     }
     const {data:updatedProfile, error:profileError} = await supabaseClient
       .from('profiles')
-      .update({display_name:displayName, position, username})
+      .update({display_name:displayName, position, department, username})
       .eq('id', activeAccount.id)
-      .select('id, username, display_name, position, email, role, approval_status, created_at, last_login_at, last_active_at')
+      .select('id, username, display_name, position, department, email, role, approval_status, created_at, last_login_at, last_active_at')
       .single();
     if (profileError) {
       console.error(profileError);
@@ -6675,7 +8242,9 @@
     const otSnapshotBlock = dateOTSnapshots.length ? dateOTSnapshots.map(item => {
       const saved = new Date(item.savedAt);
       const savedLabel = Number.isNaN(saved.getTime()) ? 'Saved OT form' : `Saved ${saved.toLocaleString('en-PH',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})}`;
-      const dateLabel = item.dateSource === 'form' ? `Form date · ${item.formDates.map(value => formatDate(value,{month:'short',day:'numeric',year:'numeric'})).join(', ')}` : 'Filed under saved date · no form date entered';
+      const dateLabel = item.formType === 'halfsheet'
+        ? `Saved to calendar on ${formatDate((item.calendarDates || [])[0] || localDateValue(saved),{month:'short',day:'numeric',year:'numeric'})}`
+        : (item.dateSource === 'form' ? `Form date · ${item.formDates.map(value => formatDate(value,{month:'short',day:'numeric',year:'numeric'})).join(', ')}` : 'Filed under saved date · no form date entered');
       return `<div class="calendar-detail-item ot-snapshot-calendar-item"><strong>${escapeHTML(item.title || 'Saved OT Form')}</strong><span>${escapeHTML(savedLabel)} · ${escapeHTML(dateLabel)}${item.employeeLabel ? ` · ${escapeHTML(item.employeeLabel)}` : ''}</span><button class="btn btn-light btn-small" type="button" data-calendar-ot-snapshot="${escapeHTML(item.id)}">View saved form</button></div>`;
     }).join('') : '<div class="calendar-detail-empty">No saved OT form snapshots for this date.</div>';
     $('calendarSelectedContent').innerHTML = `<div class="calendar-section-title">Attendance · ${dateRecords.length}</div>${attendanceBlock}<div class="calendar-section-title">Saved OT forms · ${dateOTSnapshots.length}</div>${otSnapshotBlock}<div class="calendar-section-title">Schedules · ${dateSchedules.length}</div>${scheduleBlock}<div class="calendar-section-title">Daily journal</div>${journalBlock}`;
@@ -7414,6 +8983,12 @@
     if (activeOTSnapshotLightboxId) downloadOTFormSnapshot(activeOTSnapshotLightboxId);
   });
   window.addEventListener('message', handleOTFormSnapshotMessage);
+  window.addEventListener('message', handlePreApprovedEntriesRequest);
+  window.addEventListener('message', event => {
+    const frame = $('otFormsFrame');
+    if (!frame || event.source !== frame.contentWindow || !event.data || event.data.type !== 'daytrack-ot-form-ready') return;
+    syncOTFormAccountProfile();
+  });
   window.addEventListener('message', event => {
     const frame = $('otFormsFrame');
     if (!frame || event.source !== frame.contentWindow || !event.data || event.data.type !== 'daytrack-open-ot-preview-lightbox') return;
