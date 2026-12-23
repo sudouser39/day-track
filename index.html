@@ -1657,6 +1657,21 @@
     .attendance-photo-field .optional-label, .attendance-form-photo-field .optional-label { color:var(--muted); font-size:9px; font-weight:600; text-transform:none; letter-spacing:0; }
     :root[data-theme="dark"] .attendance-photo-box { background:rgba(31,43,61,.48); border-color:var(--glass-stroke-soft); }
     :root[data-theme="dark"] .attendance-photo-selected img { border-color:#354252; }
+    .photo-source-options { display:grid; gap:10px; }
+    .photo-source-option {
+      width:100%; display:flex; align-items:center; gap:12px; padding:13px 14px;
+      border:1px solid var(--line); border-radius:12px; background:var(--panel);
+      color:var(--text); text-align:left; cursor:pointer; transition:background .16s ease,border-color .16s ease,transform .16s ease;
+    }
+    .photo-source-option:hover { background:var(--blue-soft); border-color:var(--blue); transform:translateY(-1px); }
+    .photo-source-option:focus-visible { outline:3px solid color-mix(in srgb,var(--blue) 35%,transparent); outline-offset:2px; }
+    .photo-source-option-icon { width:40px; height:40px; flex:0 0 40px; display:grid; place-items:center; border-radius:11px; background:var(--blue-soft); color:var(--blue); font-size:21px; }
+    .photo-source-option strong { display:block; color:var(--navy); font-size:13px; font-weight:700; }
+    .photo-source-option small { display:block; margin-top:3px; color:var(--muted); font-size:11px; line-height:1.4; }
+    .photo-source-option-arrow { margin-left:auto; color:var(--muted); font-size:23px; line-height:1; }
+    :root[data-theme="dark"] .photo-source-option { background:#151f2b; border-color:#344255; }
+    :root[data-theme="dark"] .photo-source-option:hover { background:#1b2b40; border-color:var(--blue); }
+    :root[data-theme="dark"] .photo-source-option strong { color:var(--text); }
     @media (max-width:560px) {
       .attendance-photo-box { align-items:flex-start; flex-direction:column; }
       .attendance-photo-actions { width:100%; }
@@ -6789,7 +6804,12 @@
 <div class="attendance-photo-box" id="attendancePhotoBox">
   <div class="attendance-photo-empty" id="attendancePhotoEmpty"><span class="attendance-photo-icon">▧</span><div><strong>No photo selected</strong><small>Choose a photo to save it together with this attendance record.</small></div></div>
   <div class="attendance-photo-selected hidden" id="attendancePhotoSelected"><img alt="Selected attendance photo preview" id="attendancePhotoPreview"/><div class="attendance-photo-selected-copy"><strong id="attendancePhotoName">Photo ready</strong><small id="attendancePhotoMessage">This photo will be saved with this attendance record.</small></div></div>
-  <div class="attendance-photo-actions"><label class="btn btn-light btn-small" for="attendancePhotoUpload" id="attendancePhotoChoose">↑ Choose Photo</label><input accept="image/*" capture="environment" class="hidden" id="attendancePhotoUpload" type="file"/><button class="btn btn-light btn-small hidden" id="removeAttendanceFormPhoto" type="button">Remove Photo</button></div>
+  <div class="attendance-photo-actions">
+    <button class="btn btn-light btn-small" id="attendancePhotoChoose" type="button">↑ Choose Photo</button>
+    <input accept="image/*" class="hidden" id="attendancePhotoUpload" type="file"/>
+    <input accept="image/*" capture="environment" class="hidden" id="attendancePhotoCameraUpload" type="file"/>
+    <button class="btn btn-light btn-small hidden" id="removeAttendanceFormPhoto" type="button">Remove Photo</button>
+  </div>
 </div>
 <div class="hint" id="photoStatus">Upload a photo now, or add one later from the attendance details.</div>
 </div>
@@ -6798,6 +6818,31 @@
 </div>
 <div class="modal-actions"><span class="hint" id="formModeHint">Your photo will be saved with this attendance record.</span><div class="modal-actions-right"><button class="btn btn-light" data-close="attendanceModal" type="button">Cancel</button><button class="btn btn-primary" id="saveAttendanceBtn" type="submit">Save Attendance</button></div></div>
 </form>
+</div>
+
+<!-- Choose whether to take a new attendance photo or select an existing image. -->
+<div aria-labelledby="attendancePhotoSourceTitle" aria-modal="true" class="modal-backdrop" id="attendancePhotoSourceModal" role="dialog">
+  <div class="modal photo-source-modal">
+    <div class="modal-head">
+      <div><h3 id="attendancePhotoSourceTitle">Add Attendance Photo</h3><p>Take a new picture or choose one already on your phone.</p></div>
+      <button aria-label="Close" class="close-btn" data-close="attendancePhotoSourceModal" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="photo-source-options">
+        <button class="photo-source-option" id="attendanceTakePhotoSource" type="button">
+          <span class="photo-source-option-icon" aria-hidden="true">◎</span>
+          <span><strong>Take a Photo</strong><small>Open your phone camera</small></span>
+          <span class="photo-source-option-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="photo-source-option" id="attendanceChooseGallerySource" type="button">
+          <span class="photo-source-option-icon" aria-hidden="true">▧</span>
+          <span><strong>Choose from Gallery</strong><small>Select a photo you captured earlier</small></span>
+          <span class="photo-source-option-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+    <div class="modal-actions"><div class="modal-actions-right"><button class="btn btn-light" data-close="attendancePhotoSourceModal" type="button">Cancel</button></div></div>
+  </div>
 </div>
 
 <!-- Super Admin password settings -->
@@ -6848,7 +6893,7 @@
 <div class="camera-frame" id="cameraFrame"><div class="camera-message" id="cameraMessage">Starting camera…</div><video autoplay="" class="hidden" id="cameraVideo" muted="" playsinline=""></video><canvas id="cameraCanvas"></canvas></div>
 <div class="hint" style="margin-top:10px;">Camera access works on localhost or a secure HTTPS page. You can also upload an existing photo instead.</div>
 </div>
-<div class="modal-actions"><label class="btn btn-light" for="photoUpload">↑ Upload Photo</label><input accept="image/*" capture="environment" class="hidden" id="photoUpload" type="file"/><div class="modal-actions-right"><button class="btn btn-light" data-close="cameraModal" type="button">Cancel</button><button class="btn btn-primary" disabled="" id="capturePhotoBtn" type="button">◎ Capture Photo</button></div></div>
+<div class="modal-actions"><label class="btn btn-light" for="photoUpload">↑ Upload Photo</label><input accept="image/*" class="hidden" id="photoUpload" type="file"/><div class="modal-actions-right"><button class="btn btn-light" data-close="cameraModal" type="button">Cancel</button><button class="btn btn-primary" disabled="" id="capturePhotoBtn" type="button">◎ Capture Photo</button></div></div>
 </div>
 </div>
 <div aria-labelledby="otSnapshotTitle" aria-modal="true" class="modal-backdrop" id="otSnapshotModal" role="dialog">
@@ -8606,7 +8651,7 @@
       <div class="photo-actions">
         <button type="button" class="btn btn-primary btn-small" id="takePhotoBtn">◎ ${r.photo ? 'Retake Photo' : 'Take Photo'}</button>
         <label for="detailPhotoUpload" class="btn btn-light btn-small">↑ ${r.photo ? 'Replace Photo' : 'Upload Photo'}</label>
-        <input id="detailPhotoUpload" class="hidden" type="file" accept="image/*" capture="environment" />
+        <input id="detailPhotoUpload" class="hidden" type="file" accept="image/*" />
         ${r.photo ? '<button type="button" class="btn btn-light btn-small" id="savePhotoBtn" title="Download the photo attached to this attendance record">↓ Save Photo</button><button type="button" class="btn btn-light btn-small" id="removePhotoBtn">Remove Photo</button>' : ''}
       </div>
       <div class="section-label">Description of the Day</div>
@@ -8800,7 +8845,17 @@
   $('addAttendanceBtn').addEventListener('click', () => openForm());
   $('emptyAddBtn').addEventListener('click', () => openForm());
   $('attendanceForm').addEventListener('submit', submitAttendance);
+  $('attendancePhotoChoose').addEventListener('click', () => openModal('attendancePhotoSourceModal'));
+  $('attendanceTakePhotoSource').addEventListener('click', () => {
+    closeModal('attendancePhotoSourceModal');
+    $('attendancePhotoCameraUpload').click();
+  });
+  $('attendanceChooseGallerySource').addEventListener('click', () => {
+    closeModal('attendancePhotoSourceModal');
+    $('attendancePhotoUpload').click();
+  });
   $('attendancePhotoUpload').addEventListener('change', handleAttendanceFormPhotoUpload);
+  $('attendancePhotoCameraUpload').addEventListener('change', handleAttendanceFormPhotoUpload);
   $('removeAttendanceFormPhoto').addEventListener('click', removeAttendanceFormPhoto);
   $('attendanceDate').addEventListener('input', updateAttendanceDateConflict);
   $('attendanceDate').addEventListener('change', updateAttendanceDateConflict);
